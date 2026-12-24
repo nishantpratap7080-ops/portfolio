@@ -622,6 +622,21 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
   letter-spacing: 0.08em;
   color: var(--ink-soft);
   margin: -1.3rem 0 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.poem-yt-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.1rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.poem-yt-link:hover {
+  color: var(--cherry-warm);
+  border-bottom-color: var(--cherry-warm);
 }
 
 .poem-drawer-author {
@@ -1579,7 +1594,7 @@ video.broken {
       </p>
       <div class="shukla-actions mask-line">
         <button class="shukla-btn" id="poemBtn" style="--d:.4s" aria-label="Open poem Jo Mere Ghar Kabhi Nahi Aayenge">
-          <span>[ jo mere ghar kabhi nahi aayenge ▸ ]</span>
+          <span>[ jo mere ghar kabhi nahi aayenge — watch visual film ▸ ]</span>
         </button>
       </div>
 
@@ -1842,9 +1857,10 @@ video.broken {
 
     <div class="poem-drawer-top">
       <p class="poem-drawer-label mono-cap">[ कविता · poem ]</p>
-      <div class="poem-lang-toggle" role="tablist" aria-label="Select poem language">
+      <div class="poem-lang-toggle" role="tablist" aria-label="Select view or language">
         <button class="poem-lang-btn active" data-lang="hi" role="tab" aria-selected="true">हिंदी</button>
         <button class="poem-lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
+        <button class="poem-lang-btn" data-lang="film" role="tab" aria-selected="false">Film</button>
       </div>
     </div>
 
@@ -1859,7 +1875,10 @@ video.broken {
         allowfullscreen>
       </iframe>
     </div>
-    <p class="poem-film-caption">[ visual film · play with audio ]</p>
+    <p class="poem-film-caption">
+      <span>[ visual film · play with audio ]</span>
+      <a class="poem-yt-link" href="https://www.youtube.com/watch?v=RfIBu9ep4cc" target="_blank" rel="noopener">[ open on youtube ↗ ]</a>
+    </p>
 
     <!-- HINDI PANEL -->
     <div class="poem-panel active" id="poemHi" role="tabpanel">
@@ -2418,9 +2437,15 @@ $$(".poem-lang-btn").forEach(btn => {
     if (lang === "hi") {
       enPanel.classList.remove("active");
       hiPanel.classList.add("active");
-    } else {
+    } else if (lang === "en") {
       hiPanel.classList.remove("active");
       enPanel.classList.add("active");
+    } else {
+      hiPanel.classList.remove("active");
+      enPanel.classList.remove("active");
+      if (poemFilmFrame) {
+        poemFilmFrame.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
     poemDrawer.scrollTop = 0;
   });
