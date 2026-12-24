@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nishant Pratap Singh — Cinematographer & DoP</title>
+  <meta name="description" content="Visual Storytelling (Available for Commissions)" />
+  <meta name="theme-color" content="#2E0E13" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nishant Pratap Singh — Cinematographer & DoP" />
+  <meta property="og:description" content="Visual Storytelling (Available for Commissions)" />
+  <meta property="og:image" content="https://nishantportfolio.nishantpratap7080.workers.dev/assets/images/favicon.jpg" />
+  <meta property="og:url" content="https://nishantportfolio.nishantpratap7080.workers.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://nishantportfolio.nishantpratap7080.workers.dev/assets/images/favicon.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="./assets/images/favicon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/images/favicon.jpg" />
+
+  <!-- Fonts: Oswald (display) · Cormorant Garamond (narrative) · IBM Plex Mono (specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+/* ============================================================
+   NISHANT PRATAP SINGH — Cinematographer & DoP
+   Cinematic noir · full-bleed video bands · cherry/cream rhythm
+   Palette: --cherry: #2E0E13, --cream: #F3EBD9
+   ============================================================ */
+
+:root {
+  --cherry:       #2E0E13;   /* deep brownish cherry */
+  --cherry-warm:  #4E1A1F;   /* warmer cherry for gradients */
+  --cream:        #F3EBD9;   /* warm creamish white */
+  --ink:          #2E0E13;   /* cherry on cream */
+  --ink-soft:     rgba(46, 14, 19, 0.55);
+  --cream-soft:   rgba(243, 235, 217, 0.7);
+  --line:         rgba(46, 14, 19, 0.18);
+  --line-dark:    rgba(243, 235, 217, 0.14);
+
+  --disp:  "Bebas Neue", "Oswald", sans-serif;   /* massive headlines */
+  --narr:  "Cormorant Garamond", serif;           /* intimate narrative */
+  --mono:  "IBM Plex Mono", monospace;            /* specs & metadata */
+
+  --ease:  cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cherry);
+  color: var(--cream);
+  font-family: var(--narr);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+::selection { background: var(--cherry-warm); color: var(--cream); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+h1, h2 { font-family: var(--disp); font-weight: 500; margin: 0; line-height: 0.95; text-transform: uppercase; }
+h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
+
+.mono-cap {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .mask-line > span { opacity: 1 !important; transform: none !important; }
+  .cursor { display: none !important; }
+  body { cursor: auto !important; }
+  video { animation: none !important; }
+}
+
+.skip-link {
+  position: fixed; top: -100px; left: 1rem; z-index: 400;
+  background: var(--cherry-warm); color: var(--cream);
+  font-family: var(--mono); font-size: 0.7rem; padding: 0.6rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- film grain ---------- */
+.grain {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 95; pointer-events: none; opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+}
+@keyframes grainShift {
+  0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); }
+  40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-2%); }
+  80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); }
+}
+
+/* ---------- magnetic cursor (mix-blend-difference) ---------- */
+@media (pointer: fine) {
+  body, a, button, [role="button"] { cursor: none; }
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 18px; height: 18px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    display: grid; place-items: center;
+    transition: width 0.35s var(--ease), height 0.35s var(--ease),
+                background-color 0.35s var(--ease);
+    will-change: transform;
+  }
+  .cursor.hovered { width: 80px; height: 80px; background: #fff; }
+  .cursor span {
+    font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+    color: #000; opacity: 0; transition: opacity 0.2s; white-space: nowrap;
+  }
+  .cursor.hovered span { opacity: 1; }
+}
+@media (pointer: coarse) { .cursor { display: none; } }
+
+/* ---------- header ---------- */
+.site-head {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem;
+  background: linear-gradient(to bottom, rgba(46,14,19,0.75), transparent);
+}
+.brand { font-family: var(--disp); font-size: 1rem; letter-spacing: 0.06em; color: var(--cream); }
+.site-nav { display: flex; gap: 1.4rem; }
+.site-nav a {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em;
+  color: var(--cream); opacity: 0.7; transition: opacity 0.25s;
+}
+.site-nav a:hover, .site-nav a.active { opacity: 1; }
+
+/* ---------- masked staggered text reveals (replay on scroll up/down) ---------- */
+.mask-line { display: block; overflow: hidden; }
+.mask-line > span {
+  display: block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 1.1s var(--ease), opacity 1.1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.mask-line.in-view > span { transform: translateY(0); opacity: 1; }
+
+/* ============================================================
+   HERO — full-bleed video, massive type
+   ============================================================ */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex; align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--cherry);
+}
+.hero-video, .hero-video video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hero-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(40,8,12,0.95) 0%, rgba(46,14,19,0.45) 40%, rgba(46,14,19,0.15) 70%, transparent 100%),
+    radial-gradient(120% 80% at 70% 20%, rgba(78,26,31,0.3), transparent 60%);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 2rem 5.5rem;
+}
+.hero-name { margin: 0 0 1.2rem; color: var(--cream-soft); letter-spacing: 0.1em; }
+
+.hero-title {
+  font-size: clamp(2rem, 7.2vw, 7.5rem);
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.hero-subtitle {
+  margin: 1.2rem 0 1rem;
+  font-family: var(--narr);
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(243,235,217,0.8);
+  letter-spacing: 0.01em;
+}
+.hero-meta { margin: 0.5rem 0; color: rgba(243,235,217,0.6); }
+.hero-actions { margin-top: 2rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.reel-btn {
+  background: none; border: none; padding: 0;
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.07em;
+  color: var(--cream);
+  border-bottom: 1px solid rgba(243,235,217,0.4);
+  padding-bottom: 0.3rem;
+  transition: border-color 0.3s, letter-spacing 0.4s var(--ease), color 0.3s;
+}
+.reel-btn:hover { border-color: var(--cream); letter-spacing: 0.12em; }
+.reel-btn.secondary {
+  color: var(--cream-soft);
+  border-bottom-color: rgba(243,235,217,0.3);
+}
+.reel-btn.secondary:hover { color: var(--cream); border-bottom-color: var(--cream-soft); }
+
+.hero-edge {
+  position: absolute; z-index: 2;
+  left: 0; right: 0; bottom: 1.2rem;
+  display: flex; justify-content: space-between;
+  padding: 0 2rem;
+  color: rgba(243,235,217,0.5);
+}
+
+/* ============================================================
+   CRAFT BAND — archival white, massive cherry words + hover preview
+   ============================================================ */
+.craft {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow: hidden;
+}
+.craft-video, .craft-video video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+  filter: saturate(0.7) contrast(1.1) brightness(0.95);
+}
+.craft-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(243,235,217,0.05), rgba(46,14,19,0.15));
+}
+
+.craft-grid {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.craft-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-right: 1px solid var(--line);
+}
+.craft-card:last-child { border-right: none; }
+.craft-card:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
+.craft-word {
+  font-family: var(--disp);
+  font-size: clamp(1.2rem, 2.8vw, 2.8rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.05;
+}
+.craft-sub {
+  margin-top: 0.7rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+/* floating preview behind hovered word */
+.craft-preview {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  pointer-events: none;
+}
+.craft-preview img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.6) contrast(1.15) brightness(0.85);
+  transform: scale(1.08);
+  transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
+}
+.craft-preview.active { opacity: 1; }
+.craft-preview.active img { transform: scale(1); filter: saturate(0.75) contrast(1.1) brightness(0.9); }
+
+@media (max-width: 900px) {
+  .craft-grid { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+  .craft-card { border-right: none; border-bottom: 1px solid var(--line); min-height: 33vh; }
+}
+
+/* ============================================================
+   SPLIT INTRO — dark cherry / warm cream split
+   ============================================================ */
+.split-intro {
+  position: relative;
+  background: var(--cherry);
+  overflow: hidden;
+}
+.split-media {
+  position: absolute; inset: 0 50% 0 0;
+  width: 50%; height: 100%;
+  overflow: hidden;
+}
+.split-media video {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.split-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, rgba(46,14,19,0.8) 0%, rgba(46,14,19,0.3) 60%, transparent 100%),
+    radial-gradient(80% 120% at 100% 50%, rgba(78,26,31,0.3), transparent 60%);
+}
+.split-content {
+  position: relative; z-index: 2;
+  width: 50%;
+  margin-left: 50%;
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 4rem 4rem 4rem 5rem;
+  background: var(--cream);
+  color: var(--ink);
+}
+.split-quote {
+  font-family: var(--narr);
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 2.5rem;
+  max-width: 48ch;
+}
+.split-bio {
+  font-family: var(--narr);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin: 0 0 2rem;
+  max-width: 52ch;
+}
+.split-transition {
+  font-family: var(--narr);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+@media (max-width: 1080px) {
+  .split-media { position: absolute; inset: 0; width: 100%; height: 60vh; }
+  .split-scrim { background: linear-gradient(to bottom, rgba(46,14,19,0.85), rgba(46,14,19,0.3), transparent); }
+  .split-content { width: 100%; margin-left: 0; min-height: auto; padding: 3rem 2rem; }
+}
+
+/* ============================================================
+   SHUKLA QUOTE INTERLUDE — dark cherry band
+   ============================================================ */
+.shukla {
+  position: relative;
+  background: var(--cherry);
+  color: var(--cream);
+  min-height: 70vh;
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  overflow: hidden;
+}
+.shukla::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(78,26,31,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+.shukla-quote {
+  position: relative; z-index: 2;
+  font-family: var(--narr);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--cream);
+  margin: 0 0 1.5rem;
+  max-width: 50ch;
+}
+.shukla-subtitle {
+  position: relative; z-index: 2;
+  font-family: var(--narr);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(243,235,217,0.7);
+  margin: 0 0 2.5rem;
+  max-width: 50ch;
+}
+.shukla-actions {
+  position: relative; z-index: 2;
+  display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;
+}
+.shukla-btn {
+  background: none; border: 1px solid var(--cream-soft); color: var(--cream);
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em;
+  padding: 0.8rem 1.5rem; display: inline-flex; align-items: center; gap: 0.8rem;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.shukla-btn:hover { border-color: var(--cream); color: var(--cream); background: rgba(243,235,217,0.08); }
+.shukla-btn.secondary { border-color: rgba(243,235,217,0.4); color: var(--cream-soft); }
+.shukla-btn.secondary:hover { color: var(--cream); border-color: var(--cream-soft); }
+.waveform { display: inline-flex; gap: 3px; align-items: flex-end; height: 1rem; }
+.waveform span {
+  width: 4px; background: var(--cream); border-radius: 2px;
+  animation: wave 1.2s ease-in-out infinite;
+  opacity: 0.7;
+}
+.waveform span:nth-child(2) { animation-delay: 0.1s; height: 1.3rem; }
+.waveform span:nth-child(3) { animation-delay: 0.2s; height: 1rem; }
+.waveform span:nth-child(4) { animation-delay: 0.3s; height: 1.5rem; }
+.waveform span:nth-child(5) { animation-delay: 0.4s; height: 1rem; }
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Modal for clip */
+.modal {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(30,6,10,0.96);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.modal[hidden] { display: none; }
+.modal-content {
+  position: relative;
+  width: 100%; max-width: 960px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem; z-index: 5;
+  background: none; border: 1px solid var(--cream-soft);
+  color: var(--cream-soft); font-family: var(--mono); font-size: 1rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.modal-close:hover { color: var(--cream); border-color: var(--cream); background: rgba(243,235,217,0.1); }
+
+
+/* ---------- right-side poem slide-over drawer ---------- */
+.poem-backdrop {
+  position: fixed; inset: 0; z-index: 410;
+  background: rgba(24, 5, 9, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.poem-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.poem-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 420;
+  width: min(520px, 94vw);
+  background: var(--cream);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  padding: 4.2rem 2.6rem 3rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease);
+  display: flex; flex-direction: column; justify-content: flex-start;
+  box-shadow: -20px 0 60px rgba(24, 5, 9, 0.25);
+}
+.poem-drawer.open { transform: translateX(0); }
+
+.poem-drawer-close {
+  position: absolute; top: 1.4rem; right: 1.5rem;
+  background: none; border: 1px solid var(--line);
+  color: var(--ink); font-family: var(--mono); font-size: 0.9rem;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+.poem-drawer-close:hover {
+  background: var(--ink); color: var(--cream);
+  transform: rotate(90deg);
+}
+
+.poem-drawer-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin: 0 0 1.4rem;
+}
+.poem-drawer-label {
+  color: var(--ink-soft);
+  margin: 0;
+}
+.poem-lang-toggle {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid var(--line);
+  padding: 0.2rem;
+  border-radius: 2px;
+}
+.poem-lang-btn {
+  background: none; border: none;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.poem-lang-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.poem-drawer-title-wrap {
+  margin: 0 0 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.poem-drawer-title-hi {
+  font-family: "Rozha One", "Tiro Devanagari Hindi", serif;
+  font-size: clamp(1.9rem, 4.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-title-en {
+  font-family: var(--disp);
+  font-size: clamp(1.7rem, 3.6vw, 2.2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-subtitle {
+  font-family: var(--narr);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  margin: 0.4rem 0 0;
+}
+
+.poem-drawer-body {
+  font-family: "Tiro Devanagari Hindi", var(--narr), serif;
+  font-size: clamp(1.06rem, 1.6vw, 1.18rem);
+  line-height: 1.95;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-body.en {
+  font-family: var(--narr), serif;
+  font-size: clamp(1.06rem, 1.6vw, 1.18rem);
+  line-height: 1.42;
+  font-style: italic;
+  font-weight: 400;
+}
+.poem-stanza {
+  margin: 0 0 0.7rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition-delay: var(--sd, 0s);
+}
+.poem-stanza:last-child { margin-bottom: 0; }
+.poem-drawer.open .poem-panel.active .poem-stanza {
+  opacity: 1;
+  transform: translateY(0);
+}
+.poem-panel { display: none; }
+.poem-panel.active { display: block; }
+
+.poem-film-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+  background: #000;
+  border: 1px solid var(--line);
+  margin: 0 0 1.8rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.poem-film-wrap iframe,
+.poem-film-wrap video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.poem-film-caption {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: -1.3rem 0 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.poem-yt-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.1rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.poem-yt-link:hover {
+  color: var(--cherry-warm);
+  border-bottom-color: var(--cherry-warm);
+}
+
+.poem-drawer-author {
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease) 0.42s, transform 0.6s var(--ease) 0.42s;
+}
+.poem-drawer.open .poem-film-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--cherry);
+  border: 1px solid var(--line);
+  margin: 0 0 1.8rem;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.poem-film-wrap iframe,
+.poem-film-wrap video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.poem-film-caption {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: -1.3rem 0 1.6rem;
+}
+
+.poem-drawer-author {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .poem-drawer { padding: 3.8rem 1.4rem 2.4rem; }
+}
+
+/* ---------- full-bleed background video layer (shared) ---------- */
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   PHILOSOPHY — three full-bleed video bands
+   ============================================================ */
+.philosophy { position: relative; }
+
+.phi-band {
+  position: relative;
+  height: 100vh;
+  min-height: 650px;
+  overflow: hidden;
+}
+.phi-video, .phi-video video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.phi-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(40,8,12,0.9) 0%, rgba(46,14,19,0.35) 45%, transparent 80%),
+    radial-gradient(120% 70% at 50% 30%, rgba(78,26,31,0.25), transparent 60%);
+}
+.phi-content {
+  position: relative; z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+  text-align: left;
+}
+.phi-question {
+  font-family: var(--narr);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(243,235,217,0.7);
+  letter-spacing: 0.01em;
+  margin: 0 0 0.6rem;
+}
+.phi-word {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  letter-spacing: -0.02em;
+  color: var(--cream);
+}
+.phi-answer {
+  margin-top: 1.6rem;
+  font-family: var(--narr);
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(243,235,217,0.8);
+  line-height: 1.7;
+  max-width: 52ch;
+}
+
+/* ============================================================
+   SERVICES — hairline list on warm cream
+   ============================================================ */
+.services {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 6rem 0 7rem;
+}
+.services-head {
+  max-width: 1500px; margin: 0 auto 3.5rem;
+  padding: 0 2rem; text-align: center;
+}
+.services-label { margin-bottom: 0.8rem; color: var(--ink-soft); }
+.services-title {
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  color: var(--ink);
+}
+.services-list {
+  max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+  list-style: none; display: flex; flex-direction: column; gap: 0;
+}
+.service-row {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: -1px; /* collapse borders */
+  transition: background 0.3s;
+}
+.service-row:first-child { border-top: 2px solid var(--ink); }
+.service-row:last-child { border-bottom: 2px solid var(--ink); }
+.service-row:hover { background: rgba(46,14,19,0.03); }
+.service-num {
+  font-family: var(--disp);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  color: var(--ink);
+  flex-shrink: 0;
+  margin-right: 2rem;
+}
+.service-name {
+  font-family: var(--disp);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  flex: 1;
+  text-transform: uppercase;
+}
+.service-inquire {
+  background: none; border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em;
+  padding: 0.5rem 1rem; white-space: nowrap;
+  transition: background 0.3s, color 0.3s;
+}
+.service-inquire:hover { background: var(--ink); color: var(--cream); }
+.service-inquire:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .service-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .service-num { margin-right: 0; }
+  .service-inquire { width: 100%; text-align: center; }
+}
+
+/* ============================================================
+   SELECTED WORK — mixed white/cherry split grid
+   ============================================================ */
+.work {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 6rem 0 0;
+  overflow: hidden;
+}
+.work-head {
+  max-width: 1500px; margin: 0 auto 3.5rem;
+  padding: 0 2rem; text-align: center;
+}
+.work-label { margin-bottom: 0.8rem; color: var(--ink-soft); }
+.work-title {
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  color: var(--ink);
+}
+
+.work-featured-reel {
+  max-width: 1500px;
+  margin: 0 auto 3.5rem;
+  padding: 0 2rem;
+}
+.work-featured-reel .frm-box {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #000;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.work-featured-reel iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.work-featured-cap {
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (max-width: 1080px) {
+  .work-featured-reel { padding: 0 1.5rem; }
+}
+@media (max-width: 760px) {
+  .work-featured-reel { padding: 0 1.2rem; margin-bottom: 2.5rem; }
+}
+
+.work-grid {
+  position: relative;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(1.2rem, 2.5vw, 2.5rem) clamp(0.7rem, 1.3vw, 1.3rem);
+  align-items: start;
+}
+
+.frm {
+  position: relative;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 1.1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.frm.in-view { opacity: 1; }
+.frm.hidden { display: none; }
+
+.frm-box {
+  position: relative;
+  overflow: hidden;
+  background: var(--cherry);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.frm-box::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) top left / 12px 1.5px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) top left / 1.5px 12px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) top right / 12px 1.5px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) top right / 1.5px 12px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) bottom left / 12px 1.5px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) bottom left / 1.5px 12px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) bottom right / 12px 1.5px,
+    linear-gradient(var(--cherry-warm), var(--cherry-warm)) bottom right / 1.5px 12px;
+  background-repeat: no-repeat;
+}
+.frm-box img, .frm-box video {
+  width: 100%; height: 115%;
+  object-fit: cover;
+  transform: translateY(var(--ty, 0px));
+  transition: transform 0.9s var(--ease), filter 0.9s var(--ease);
+  will-change: transform;
+  filter: saturate(0.88) contrast(1.06);
+}
+.frm-box video {
+  height: 100%;
+  transform: none;
+}
+.frm:hover .frm-box img,
+.frm:hover .frm-box video,
+.frm:focus-visible .frm-box img,
+.frm:focus-visible .frm-box video {
+  transform: translateY(var(--ty, 0px)) scale(1.07) rotate(0.35deg);
+  filter: saturate(1.02) contrast(1.1);
+}
+.frm-veil {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to top, rgba(40,8,12,0.75), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  display: flex; align-items: flex-end;
+  padding: 1rem;
+}
+.frm:hover .frm-veil, .frm:focus-visible .frm-veil { opacity: 1; }
+.frm-veil .mono-cap { color: var(--cream); }
+
+.frm-sub {
+  margin-top: 0.5rem;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.frm-sub b { color: var(--cherry-warm); font-weight: 500; }
+
+/* grid spans — compact 3-2-3-2 rhythm */
+.w-third { grid-column: span 4; }
+.w-half  { grid-column: span 6; }
+.w-wide  { grid-column: span 6; }
+.w-tall  { grid-column: span 4; }
+.w-wide2 { grid-column: span 6; }
+.w-strip { grid-column: span 12; }
+.w-close { grid-column: span 6; }
+
+.frm .ar-169 { aspect-ratio: 16 / 9; }
+.frm .ar-916 { aspect-ratio: 4 / 5; }
+.frm .ar-32  { aspect-ratio: 3 / 2; }
+.frm .ar-43  { aspect-ratio: 4 / 3; }
+.frm .ar-239 { aspect-ratio: 16 / 9; }
+
+/* triptych */
+.trip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.trip .frm-box { outline: none; border: 1px solid var(--line); }
+
+/* closer escapes container */
+.w-close { margin-bottom: 0; }
+.w-close .frm-box {
+  aspect-ratio: 16 / 9;
+  outline: none;
+}
+.w-close .frm-box img { height: 100%; }
+
+.noscript-note { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft); }
+
+@media (max-width: 1080px) {
+  .w-third, .w-half, .w-wide, .w-tall, .w-wide2, .w-close { grid-column: span 6; }
+  .w-strip { grid-column: span 12; }
+  .w-close { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .w-third, .w-half, .w-wide, .w-tall, .w-wide2, .w-strip, .w-close { grid-column: span 12; }
+}
+
+/* ---------- broken image fallback: subtle darkroom gradient box ---------- */
+img.broken,
+video.broken {
+  background:
+    linear-gradient(135deg, rgba(46,14,19,1) 0%, rgba(78,26,31,0.8) 50%, rgba(46,14,19,1) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(243,235,217,0.5);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- subtle ambient gradient/grain drift for philosophy bands (fallback) ---------- */
+.phi-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 150% 120% at 30% 20%, rgba(78,26,31,0.15), transparent 60%),
+    radial-gradient(ellipse 120% 150% at 70% 80%, rgba(46,14,19,0.1), transparent 50%);
+  animation: ambientDrift 18s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift {
+  0%   { opacity: 0.4; transform: scale(1) translate(0, 0); }
+  50%  { opacity: 0.7; transform: scale(1.02) translate(-1%, 1%); }
+  100% { opacity: 0.4; transform: scale(1) translate(0, 0); }
+}
+
+/* ============================================================
+   GRADE SLIDER — full-width, zero clutter
+   ============================================================ */
+.grade {
+  position: relative;
+  background: var(--cherry);
+  color: var(--cream);
+  padding: 6rem 0 7rem;
+  overflow: hidden;
+}
+.grade-video, .grade-video video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.grade-scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(46,14,19,0.85), rgba(46,14,19,0.65));
+}
+.grade-head {
+  position: relative; z-index: 2;
+  max-width: 1500px; margin: 0 auto 3rem;
+  padding: 0 2rem; text-align: center;
+}
+.grade-label { margin-bottom: 0.8rem; color: var(--cream-soft); }
+.grade-title { font-size: clamp(2.8rem, 7vw, 6.5rem); color: var(--cream); }
+.grade-sub { margin-top: 1rem; color: rgba(243,235,217,0.6); }
+
+.ba {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--cherry-warm);
+}
+.ba img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+}
+.ba-before { filter: saturate(0.28) contrast(0.82) brightness(1.18); z-index: 1; }
+.ba-after {
+  filter: saturate(1.08) contrast(1.2) brightness(0.94);
+  z-index: 2;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.ba-handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos);
+  width: 2px; background: var(--cream); z-index: 3; pointer-events: none;
+}
+.ba-handle span {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 44px; height: 44px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  background: rgba(46,14,19,0.75);
+}
+.ba-handle span::after {
+  content: "◂ ▸";
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.55rem; color: var(--cream);
+}
+.ba-tag {
+  position: absolute; bottom: 1.2rem; z-index: 4;
+  background: rgba(40,8,12,0.72); color: var(--cream);
+  padding: 0.3rem 0.6rem;
+}
+.ba-tag-log { left: 1.2rem; color: rgba(243,235,217,0.65); }
+.ba-tag-grade { right: 1.2rem; }
+.ba input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; z-index: 5; margin: 0; cursor: ew-resize;
+}
+
+@media (max-width: 760px) {
+  .ba { aspect-ratio: 16 / 9; }
+  .ba-tag { font-size: 0.5rem; bottom: 0.6rem; }
+  .ba-tag-log { left: 0.6rem; }
+  .ba-tag-grade { right: 0.6rem; }
+}
+
+/* ============================================================
+   TECH STRIP — dark cherry, numbered rows
+   ============================================================ */
+.tech {
+  position: relative;
+  background: var(--cherry);
+  color: var(--cream);
+  padding: 6.5rem 0 7rem;
+  overflow: hidden;
+}
+.tech-head {
+  max-width: 1500px; margin: 0 auto 2.5rem;
+  padding: 0 2rem; text-align: center;
+}
+.tech-label { margin-bottom: 0.8rem; color: var(--cream-soft); }
+.tech-title { font-size: clamp(2.4rem, 5.5vw, 5rem); color: var(--cream); }
+.tech-sub { margin-top: 1rem; color: rgba(243,235,217,0.6); }
+
+.tech-strip {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.tech-build {
+  position: relative;
+  display: block;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 1.2rem;
+  transition: border-color 0.3s;
+}
+.tech-build:hover { border-top-color: var(--cherry-warm); }
+.tech-build:focus-visible { outline: 2px solid var(--cream); outline-offset: -4px; }
+
+.tech-num {
+  font-family: var(--disp);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243,235,217,0.45);
+  transition: color 0.4s var(--ease), -webkit-text-stroke-color 0.4s var(--ease);
+}
+.tech-build:hover .tech-num { color: var(--cherry-warm); -webkit-text-stroke-color: var(--cherry-warm); }
+
+.tech-thumb {
+  margin: 1.1rem 0 0.9rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  outline: 1px solid var(--line-dark);
+  outline-offset: -1px;
+}
+.tech-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.6) contrast(1.05);
+  transition: transform 0.7s var(--ease), filter 0.7s var(--ease);
+}
+.tech-build:hover .tech-thumb img { transform: scale(1.06); filter: saturate(0.8) contrast(1.08); }
+
+.tech-name {
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.04em; color: var(--cream);
+}
+.tech-tags {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.05em;
+  color: var(--cream-soft);
+}
+
+@media (max-width: 1080px) {
+  .tech-strip { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem; }
+}
+@media (max-width: 760px) {
+  .tech-strip { grid-template-columns: 1fr; padding: 0 1.2rem; }
+}
+
+/* ============================================================
+   CONTACT / FOOTER — warm cream band
+   ============================================================ */
+.contact {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 7rem 2rem 5rem;
+  text-align: center;
+}
+.contact-inner { max-width: 800px; margin: 0 auto; }
+.contact-label { margin-bottom: 0.8rem; color: var(--ink-soft); }
+.contact-title { font-size: clamp(4.5rem, 14vw, 12rem); color: var(--ink); }
+.contact-title em { font-style: italic; font-family: var(--narr); }
+
+.contact-links { margin-top: 2.5rem; }
+.contact-mail {
+  font-family: var(--mono); font-size: clamp(0.85rem, 2vw, 1.15rem);
+  letter-spacing: 0.05em; color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+  transition: border-color 0.3s, color 0.3s;
+}
+.contact-mail:hover { color: var(--cherry-warm); border-color: var(--cherry-warm); }
+
+.contact-social {
+  display: flex; justify-content: center; gap: 1.6rem; flex-wrap: wrap;
+  margin-top: 1.8rem; color: var(--ink-soft);
+}
+.contact-social a { transition: color 0.25s; }
+.contact-social a:hover { color: var(--cherry-warm); }
+
+.contact-copy {
+  margin-top: 2.5rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.06em;
+  color: rgba(46,14,19,0.4);
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(30,6,10,0.96);
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 360px);
+  gap: 0 2.5rem;
+  align-items: center;
+  padding: 4.5rem 5.5rem 3.5rem;
+}
+.lightbox[hidden] { display: none; }
+
+.lb-stage { margin: 0; display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+.lb-frame { max-height: calc(100vh - 11rem); }
+.lb-frame img {
+  width: 100%; max-height: calc(100vh - 11rem);
+  object-fit: contain; filter: none;
+}
+.lb-frame iframe, .lb-frame video {
+  width: 100%; aspect-ratio: 16 / 9; height: auto;
+  max-height: calc(100vh - 11rem);
+  border: 0; background: var(--cherry-warm);
+}
+.lb-count { color: rgba(243,235,217,0.55); }
+
+.lb-meta {
+  align-self: center;
+  border-left: 1px solid var(--line-dark);
+  padding-left: 2.5rem;
+  display: flex; flex-direction: column; gap: 1.3rem; min-width: 0;
+}
+.lb-meta h3 { font-family: var(--disp); font-weight: 500; font-size: 2rem; margin: 0; line-height: 1.1; text-transform: uppercase; }
+.lb-meta .mono-cap { color: rgba(243,235,217,0.5); }
+.lb-notes { margin: 0; font-size: 1.05rem; color: rgba(243,235,217,0.8); max-width: 32ch; line-height: 1.6; }
+.lb-rows { margin: 0.3rem 0 0; }
+.lb-rows div {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em;
+}
+.lb-rows dt { color: rgba(243,235,217,0.5); }
+.lb-rows dd { margin: 0; text-align: right; }
+
+.lb-close, .lb-nav {
+  position: absolute;
+  background: none; border: 1px solid var(--line-dark);
+  color: var(--cream-soft);
+  font-family: var(--mono); font-size: 0.85rem;
+  width: 44px; height: 44px; cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;
+  z-index: 5;
+}
+.lb-close:hover, .lb-nav:hover { color: var(--cream); border-color: var(--cream); }
+.lb-close { top: 1.5rem; right: 1.5rem; }
+.lb-prev { left: 1.5rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 1080px) {
+  .lightbox { grid-template-columns: 1fr; padding: 4.5rem 4.5rem 2.5rem; overflow-y: auto; }
+  .lb-meta { border-left: none; padding-left: 0; border-top: 1px solid var(--line-dark); padding-top: 1.5rem; }
+  .lb-frame img { max-height: 60vh; }
+}
+@media (max-width: 760px) {
+  .lightbox { padding: 3.6rem 1.2rem 5rem; }
+  .lb-nav { top: auto; bottom: 1rem; transform: none; }
+  .lb-prev { left: 1.2rem; }
+  .lb-next { right: 1.2rem; }
+  .lb-close { top: 0.9rem; right: 0.9rem; }
+}
+
+/* ============================================================
+   RESPONSIVE GENERAL
+   ============================================================ */
+@media (max-width: 1080px) {
+  .hero-content { padding: 0 1.5rem 4.5rem; }
+  .hero-edge { padding: 0 1.5rem; }
+  .hero-meta { display: none; }
+  .hero-title { font-size: clamp(3.5rem, 18vw, 7rem); }
+  .phi-content { padding: 0 1.5rem; }
+  .work-head { padding: 0 1.5rem; }
+  .work-grid { padding: 0 1.5rem; }
+  .grade-head { padding: 0 1.5rem; }
+  .ba { margin: 0 1.5rem; }
+  .tech-head { padding: 0 1.5rem; }
+  .tech-strip { padding: 0 1.5rem; }
+  .contact { padding: 6rem 1.5rem 4rem; }
+}
+
+@media (max-width: 760px) {
+  .site-head { padding: 0.9rem 1.2rem; }
+  .site-nav { gap: 0.9rem; }
+  .site-nav a { font-size: 0.6rem; }
+  .brand { font-size: 0.85rem; }
+
+  .hero-content { padding: 0 1.2rem 4rem; }
+  .hero-edge { padding: 0 1.2rem; }
+  .hero-edge span:nth-child(2) { display: none; }
+  .hero-actions { flex-direction: column; gap: 1rem; }
+
+  .craft-grid { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+  .craft-card { min-height: 33vh; border-right: none; border-bottom: 1px solid var(--line); }
+
+  .split-media { height: 50vh; }
+  .split-content { padding: 2rem 1.2rem; }
+
+  .shukla { padding: 4rem 1.2rem; min-height: 60vh; }
+  .shukla-quote { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+  .shukla-subtitle { font-size: clamp(0.9rem, 2vw, 1.1rem); }
+
+  .phi-band { height: auto; min-height: 55vh; }
+  .phi-content { padding: 2rem 1.2rem; }
+
+  .services-head { padding: 0 1.2rem; }
+  .services-list { padding: 0 1.2rem; }
+
+  .work-head { padding: 0 1.2rem; margin-bottom: 2.5rem; }
+  .work-grid { padding: 0 1.2rem; gap: 2rem 0; }
+
+  .grade { padding: 5rem 0 6rem; }
+  .grade-head { padding: 0 1.2rem; }
+  .ba { margin: 0 1.2rem; aspect-ratio: 16/9; }
+
+  .tech-head { padding: 0 1.2rem; }
+  .tech-strip { padding: 0 1.2rem; }
+
+  .contact { padding: 5rem 1.2rem 4rem; }
+  .contact-social { flex-direction: column; gap: 0.7rem; align-items: center; }
+}
+
+
+/* ---------- customer UX additions (preserve exact palette/type) ---------- */
+.service-info {
+  display: flex; flex-direction: column; flex: 1; gap: 0.25rem;
+}
+.service-desc {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.04em;
+  color: var(--ink-soft); text-transform: none;
+}
+.work-filters {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem 1.4rem;
+  margin-top: 1.4rem;
+}
+.work-filter-btn {
+  background: none; border: none; padding: 0 0 0.2rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--ink-soft); cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.work-filter-btn:hover,
+.work-filter-btn.active {
+  color: var(--ink); border-bottom-color: var(--ink);
+}
+.credits-strip {
+  max-width: 1200px; margin: 3rem auto 0; padding: 1.4rem 2rem 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink-soft);
+}
+.credits-strip span {
+  display: inline-block; margin: 0 0.5rem;
+}
+.back-top {
+  display: inline-block; margin-top: 1.8rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 0.2rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.back-top:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 760px) {
+  .site-nav { gap: 0.7rem; flex-wrap: wrap; justify-content: flex-end; }
+  .site-nav a { font-size: 0.58rem; }
+  .credits-strip { padding: 1.2rem 1.2rem 0; font-size: 0.6rem; }
+}
+
+/* ---------- booking / contact modal ---------- */
+.contact-modal {
+  position: fixed; inset: 0; z-index: 420;
+  background: rgba(30,6,10,0.94);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+.contact-modal[hidden] { display: none; }
+.contact-modal-card {
+  position: relative;
+  width: 100%; max-width: 480px;
+  background: var(--cream); color: var(--ink);
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--line);
+}
+.contact-modal-card h3 {
+  font-family: var(--disp); font-size: 2rem; margin: 0 0 0.4rem; text-transform: uppercase;
+}
+.contact-modal-card p.mono-cap { color: var(--ink-soft); margin: 0 0 1.4rem; }
+.contact-modal-rows { display: flex; flex-direction: column; gap: 0.7rem; margin: 1.2rem 0 1.6rem; }
+.contact-modal-rows a, .contact-modal-rows button {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  background: transparent; color: var(--ink);
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em;
+  text-align: left; width: 100%; cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.contact-modal-rows a:hover, .contact-modal-rows button:hover {
+  background: var(--ink); color: var(--cream);
+}
+.contact-modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: 1px solid var(--line); color: var(--ink);
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  font-family: var(--mono); font-size: 0.9rem;
+}
+.contact-modal-close:hover { background: var(--ink); color: var(--cream); }
+
+/* ---------- top & bottom soft cream flare overlays over YouTube letterbox bars ---------- */
+.work-featured-reel .frm-box::before,
+.work-featured-reel .frm-box::after,
+.poem-film-wrap::before,
+.poem-film-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14%; /* adjust this % to match the height of your black bars */
+  z-index: 4;
+  pointer-events: none; /* keeps YouTube controls fully clickable */
+}
+
+.work-featured-reel .frm-box::before,
+.poem-film-wrap::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--cream) 0%,
+    rgba(243, 235, 217, 0.85) 55%,
+    transparent 100%
+  );
+}
+
+.work-featured-reel .frm-box::after,
+.poem-film-wrap::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    var(--cream) 0%,
+    rgba(243, 235, 217, 0.85) 55%,
+    transparent 100%
+  );
+}
+
+  
+/* ============================================================
+   ANDROID & MOBILE VISUAL FIXES (overrides)
+   ============================================================ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 11vw, 5.5rem);
+    white-space: normal;
+    line-height: 0.95;
+  }
+  .split-intro {
+    display: flex;
+    flex-direction: column;
+  }
+  .split-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 50vh;
+    min-height: 300px;
+  }
+  .split-media img,
+  .split-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .split-scrim {
+    background: linear-gradient(to top, rgba(46,14,19,0.55) 0%, transparent 60%);
+  }
+  .split-content {
+    width: 100%;
+    margin-left: 0;
+    min-height: auto;
+    padding: 3rem 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-head {
+    padding: 0.85rem 1rem;
+    gap: 0.5rem;
+    background: linear-gradient(to bottom, rgba(46,14,19,0.9), rgba(46,14,19,0.35), transparent);
+  }
+  .brand {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .site-nav {
+    gap: 0.45rem 0.75rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 68%;
+  }
+  .site-nav a {
+    font-size: 0.58rem;
+  }
+
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-video video,
+  .phi-video video,
+  .grade-video video,
+  .frm-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-content {
+    padding: 4rem 1.25rem 4.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.15rem, 11.5vw, 3.6rem);
+    white-space: normal;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .craft-word {
+    white-space: normal;
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+  }
+
+  .phi-band {
+    height: auto;
+    min-height: 60svh;
+    display: flex;
+    align-items: center;
+  }
+  .phi-content {
+    padding: 4.5rem 1.25rem;
+  }
+  .phi-word {
+    font-size: clamp(2.4rem, 12vw, 4rem);
+  }
+
+  .frm-box img {
+    height: 100%;
+    transform: none !important;
+  }
+  .work-grid {
+    padding: 0 1rem 4rem;
+    gap: 1.75rem 0;
+  }
+
+  .ba {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+  .ba-tag {
+    font-size: 0.52rem;
+    bottom: 0.6rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .event-reel {
+    padding: 0 1rem !important;
+  }
+}
+
+
+/* ---------- right-side resume / dossier drawer ---------- */
+.resume-backdrop {
+  position: fixed; inset: 0; z-index: 410;
+  background: rgba(24, 5, 9, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.resume-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.resume-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 420;
+  width: min(640px, 94vw);
+  background: var(--cream);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  padding: 4.2rem 2.6rem 3.5rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease);
+  display: flex; flex-direction: column;
+  box-shadow: -20px 0 60px rgba(24, 5, 9, 0.28);
+}
+.resume-drawer.open { transform: translateX(0); }
+
+.resume-drawer-close {
+  position: absolute; top: 1.4rem; right: 1.5rem;
+  background: none; border: 1px solid var(--line);
+  color: var(--ink); font-family: var(--mono); font-size: 0.9rem;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+.resume-drawer-close:hover {
+  background: var(--ink); color: var(--cream);
+  transform: rotate(90deg);
+}
+
+.resume-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.4rem;
+  margin-bottom: 2rem;
+}
+.resume-eyebrow {
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+.resume-name {
+  font-family: var(--disp);
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  line-height: 0.95;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.resume-role {
+  font-family: var(--narr);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin: 0.45rem 0 0.8rem;
+}
+.resume-meta-row {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.resume-meta-row a { border-bottom: 1px solid var(--line); }
+.resume-meta-row a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.resume-section {
+  margin-bottom: 2.1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition-delay: var(--rd, 0s);
+}
+.resume-drawer.open .resume-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+.resume-sec-head {
+  display: flex; align-items: baseline; gap: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+}
+.resume-sec-num {
+  font-family: var(--mono); font-size: 0.66rem; color: var(--cherry-warm); font-weight: 500;
+}
+.resume-sec-title {
+  font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.03em; color: var(--ink); margin: 0;
+}
+
+.resume-item {
+  margin-bottom: 1.15rem;
+}
+.resume-item:last-child { margin-bottom: 0; }
+.resume-item-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap;
+}
+.resume-item-title {
+  font-family: var(--narr); font-size: 1.12rem; font-weight: 600; color: var(--ink); margin: 0;
+}
+.resume-item-date {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.05em; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.resume-item-sub {
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.04em; color: var(--cherry-warm);
+  margin: 0.18rem 0 0.35rem;
+}
+.resume-item-desc {
+  font-family: var(--narr); font-size: 0.98rem; line-height: 1.5; color: rgba(46,14,19,0.82); margin: 0;
+}
+
+.resume-skills-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.resume-skill-group h4 {
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--cherry-warm); margin: 0 0 0.35rem;
+}
+.resume-skill-group p {
+  font-family: var(--narr); font-size: 0.98rem; line-height: 1.5; color: rgba(46,14,19,0.85); margin: 0;
+}
+
+.resume-footer {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+}
+.resume-print-btn {
+  background: var(--ink); color: var(--cream);
+  border: 1px solid var(--ink);
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+  padding: 0.6rem 1.1rem; cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.resume-print-btn:hover { background: transparent; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .resume-drawer { padding: 3.8rem 1.4rem 2.6rem; }
+  .resume-skills-grid { grid-template-columns: 1fr; }
+}
+
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#work">skip to work</a>
+
+  <!-- Global film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Magnetic cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-head" id="siteHead">
+    <span class="brand">Nishant Pratap Singh</span>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#craft">craft</a>
+      <a href="#intro">intro</a>
+      <a href="#services">services</a>
+      <a href="#work">work</a>
+      <a href="#grade">grade</a>
+      <a href="#tech">tech</a>
+      <a href="#resume" id="navResumeBtn">resume</a>
+      <a href="#contact">contact</a>
+      <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener" style="opacity:1; border-bottom:1px solid rgba(243,235,217,0.45);">@nishantpr.singh</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO — full-bleed looping video + massive type ================= -->
+    <section class="hero" id="hero">
+      <!-- Background video layer -->
+      <div class="hero-video" aria-hidden="true">
+        <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="./assets/images/hero-poster.jpg">
+          <source src="./assets/videos/intro.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <!-- Noir vignette scrim -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <!-- Foreground content -->
+      <div class="hero-content">
+        <p class="hero-name mask-line"><span>[ nishant pratap singh ]</span></p>
+        <h1 class="hero-title mask-line"><span style="--d:.15s">CINEMATOGRAPHER</span></h1>
+        <p class="hero-subtitle mask-line"><span style="--d:.3s">Visual Storytelling &amp; Stillness</span></p>
+        <p class="hero-meta mask-line"><span style="--d:.4s">[ portraits · films · events · editorial &amp; album shoots ]</span></p>
+        <p class="hero-meta mask-line"><span style="--d:.5s">[ available for commissions ] &nbsp;·&nbsp; [ direction · cinematography · editorial &amp; album shoots ]</span></p>
+        <div class="hero-actions mask-line">
+          <button class="reel-btn" id="reelBtn" style="--d:.6s" data-video="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1" aria-label="View reel">
+            <span>[ view reel ▸ ]</span>
+          </button>
+          <button class="reel-btn secondary" id="bookBtn" style="--d:.7s" aria-label="Book a shoot">
+            <span>[ book a shoot ▸ ]</span>
+          </button>
+          <button class="reel-btn secondary" id="heroResumeBtn" style="--d:.8s" aria-label="Open Resume / Dossier">
+            <span>[ dossier / cv ▸ ]</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-edge mono-cap" aria-hidden="true">
+        <span>roll 16a</span><span>35mm · 2.39:1</span><span>▼ scroll</span>
+      </div>
+    </section>
+
+    <!-- ================= CRAFT BAND — archival white, massive cherry words ================= -->
+    <section class="craft" id="craft" aria-label="What I do">
+      <!-- craft.mp4 removed to avoid downloading invisible video -->
+      <div class="craft-scrim" aria-hidden="true"></div>
+
+      <p class="mono-cap mask-line" style="position:relative; z-index:2; text-align:center; padding-top:4.5rem; margin:0; color:var(--ink-soft);"><span>[ hover or tap each discipline below to preview photos ]</span></p>
+      <div class="craft-grid" role="list">
+        <button class="craft-card" role="listitem" data-img="./assets/images/fog-paths.jpg" data-label="CINEMATOGRAPHY">
+          <span class="craft-word mask-line"><span style="--d:.1s">CINEMATOGRAPHY</span></span>
+          <span class="craft-sub mask-line"><span style="--d:.25s">direction · photography · movement</span></span>
+        </button>
+        <button class="craft-card" role="listitem" data-img="./assets/images/warm-silhouette.jpg" data-label="PHOTOGRAPHY">
+          <span class="craft-word mask-line"><span style="--d:.15s">PHOTOGRAPHY</span></span>
+          <span class="craft-sub mask-line"><span style="--d:.3s">street · noir · stage · astro</span></span>
+        </button>
+        <button class="craft-card" role="listitem" data-img="./assets/images/portrait.jpg" data-label="EDITING &amp; COLOR GRADING">
+          <span class="craft-word mask-line"><span style="--d:.2s">COLOR GRADING &amp; EDITING</span></span>
+          <span class="craft-sub mask-line"><span style="--d:.35s">photo editing · video editing · s-log3 · resolve</span></span>
+        </button>
+      </div>
+
+      <!-- Floating preview image that appears behind hovered word -->
+      <div class="craft-preview" id="craftPreview" aria-hidden="true"><img id="craftPreviewImg" alt="" /></div>
+    </section>
+
+    <!-- ================= SPLIT INTRO & QUOTE BAND — dark cherry / warm cream ================= -->
+    <section class="split-intro" id="intro" aria-label="Introduction and quote">
+      <div class="split-media" aria-hidden="true">
+        <img src="./assets/images/feeling-portrait.jpg" alt="Photography is a way of feeling" style="width:100%; height:100%; object-fit:cover; object-position:center;" />
+        <div class="split-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="split-content">
+        <blockquote class="split-quote mask-line">
+          <span style="--d:.1s">"Photography is a way of feeling, of touching, of loving. What you have caught on film is captured forever… it remembers little things, long after you have forgotten everything."</span>
+        </blockquote>
+        <p class="split-bio mask-line">
+          <span style="--d:.3s">Whether I'm framing a portrait on your journey, covering the raw energy of a live stage, directing album cover shoots and visual campaigns, or grading cinema in DaVinci Resolve, my work begins with one goal: to make you feel what it was like to stand inside that moment.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= QUOTE INTERLUDE ================= -->
+    <section class="shukla" id="shukla" aria-label="Quote on photography">
+      <blockquote class="shukla-quote mask-line">
+        <span style="--d:.1s">"Shayad main keh nahi pata hoon apni baat ko, yahi kaaran hoga ki mujhe tasveer lena pasand hai... taaki bina kahe hi kuch keh sakoon."</span>
+      </blockquote>
+      <p class="shukla-subtitle mask-line">
+        <span style="--d:.3s">"Perhaps I cannot always put my thoughts into words—maybe that is why I love taking photographs, so I can say something without speaking."</span>
+      </p>
+      <div class="shukla-actions mask-line">
+        <button class="shukla-btn" id="poemBtn" style="--d:.4s" aria-label="Open poem Jo Mere Ghar Kabhi Nahi Aayenge">
+          <span>[ jo mere ghar kabhi nahi aayenge — watch visual film ▸ ]</span>
+        </button>
+      </div>
+
+      <!-- Shared video modal (used by hero reel button) -->
+      <div class="modal" id="clipModal" role="dialog" aria-modal="true" aria-label="Video clip" hidden>
+        <button class="modal-close" id="modalClose" aria-label="Close (Esc)">✕</button>
+        <div class="modal-content">
+          <iframe src="" allow="autoplay; fullscreen" allowfullscreen title="Showreel video"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHILOSOPHY — three video bands, manifesto lines ================= -->
+    <section class="philosophy" id="philosophy" aria-label="Editorial philosophy">
+      <!-- Band 1 -->
+      <article class="phi-band" data-index="0">
+        <div class="phi-video" aria-hidden="true">
+          <video autoplay muted loop playsinline preload="metadata" poster="./assets/images/phi-make-films-poster.jpg">
+            <source src="./assets/videos/make-films.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="phi-scrim" aria-hidden="true"></div>
+        <div class="phi-content">
+          <p class="phi-question mask-line"><span style="--d:.1s">Why do I</span></p>
+          <h2 class="phi-word mask-line"><span style="--d:.25s">MAKE FILMS?</span></h2>
+          <p class="phi-answer mask-line"><span style="--d:.4s">For me, it's visual silence—framing the tension, rhythm, and human truth between shadow and light.</span></p>
+        </div>
+      </article>
+
+      <!-- Band 2 -->
+      <article class="phi-band" data-index="1">
+        <div class="phi-video" aria-hidden="true">
+          <video autoplay muted loop playsinline preload="metadata" poster="./assets/images/phi-frame-poster.jpg">
+            <source src="./assets/videos/frame.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="phi-scrim" aria-hidden="true"></div>
+        <div class="phi-content">
+          <p class="phi-question mask-line"><span style="--d:.1s">Reading the</span></p>
+          <h2 class="phi-word mask-line"><span style="--d:.25s">FRAME</span></h2>
+          <p class="phi-answer mask-line"><span style="--d:.4s">Observing light, pacing, and contrast—graded for depth, restraint, and filmic permanence.</span></p>
+        </div>
+      </article>
+
+      <!-- Band 3 -->
+      <article class="phi-band" data-index="2">
+        <div class="phi-video" aria-hidden="true">
+          <video autoplay muted loop playsinline preload="metadata" poster="./assets/images/phi-moment-poster.jpg">
+            <source src="./assets/videos/nature.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="phi-scrim" aria-hidden="true"></div>
+        <div class="phi-content">
+          <p class="phi-question mask-line"><span style="--d:.1s">Holding the</span></p>
+          <h2 class="phi-word mask-line"><span style="--d:.25s">MOMENT</span></h2>
+          <p class="phi-answer mask-line"><span style="--d:.4s">Where light, silence, and memory meet—not just what is seen, but what stays after the frame fades.</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SERVICES — hairline list on warm cream ================= -->
+    <section class="services" id="services" aria-label="Services">
+      <div class="services-head">
+        <p class="services-label mono-cap mask-line"><span>what i do</span></p>
+        <h2 class="services-title mask-line"><span style="--d:.1s">SERVICES</span></h2>
+      </div>
+      <ul class="services-list" id="servicesList">
+        <li class="service-row mask-line" data-service="portraits">
+          <span class="service-num" style="--d:.1s">01</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">PORTRAITS &amp; TRAVEL SHOOTS</span>
+            <span class="service-desc">individual, editorial &amp; outdoor portraits · natural &amp; cinematic lighting · color-graded stills</span>
+          </span>
+          <button class="service-inquire" data-service="portraits" style="--d:.3s" aria-label="Inquire about portraits & travel shoots">[ inquire ▸ ]</button>
+        </li>
+        <li class="service-row mask-line" data-service="cinematography">
+          <span class="service-num" style="--d:.1s">02</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">CINEMATOGRAPHY &amp; REELS</span>
+            <span class="service-desc">short films, visual essays &amp; vertical cuts · camera direction, pacing &amp; davinci resolve grading</span>
+          </span>
+          <button class="service-inquire" data-service="cinematography" style="--d:.3s" aria-label="Inquire about cinematography & reels">[ inquire ▸ ]</button>
+        </li>
+        <li class="service-row mask-line" data-service="events">
+          <span class="service-num" style="--d:.1s">03</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">EVENT FILMING &amp; COVERAGE</span>
+            <span class="service-desc">live stage, cultural &amp; campus productions · documentary stills, recap reels &amp; aftermovies</span>
+          </span>
+          <button class="service-inquire" data-service="events" style="--d:.3s" aria-label="Inquire about event filming & coverage">[ inquire ▸ ]</button>
+        </li>
+        <li class="service-row mask-line" data-service="album-shoots">
+          <span class="service-num" style="--d:.1s">04</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">ALBUM COVER SHOOTS &amp; VISUAL DIRECTION</span>
+            <span class="service-desc">concept framing, moodboards &amp; cover artwork · built for musicians, creators &amp; releases</span>
+          </span>
+          <button class="service-inquire" data-service="album-shoots" style="--d:.3s" aria-label="Inquire about album cover shoots & visual direction">[ inquire ▸ ]</button>
+        </li>
+      </ul>
+      <div class="credits-strip mono-cap mask-line">
+        <span style="opacity:0.65;">[ selected collaborations ]</span>
+        <span>abhivyakti theatre society</span>·
+        <span>ucer communication cell</span>·
+        <span>perspective lucknow</span>·
+        <span>aws student builder group</span>
+      </div>
+      <div class="event-reel" id="event-management" style="max-width:1200px; margin:3.5rem auto 0; padding:0 2rem;">
+        <p class="services-label mono-cap mask-line" style="margin-bottom:1rem;"><span>[ event filming &amp; coverage · live loop ]</span></p>
+        <div class="frm-box ar-169" style="aspect-ratio:16/9;">
+          <video autoplay loop muted playsinline preload="metadata" src="./assets/videos/event-loop.mp4" style="width:100%; height:100%; display:block; object-fit:cover;"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK — mixed white/cherry split grid ================= -->
+    <section class="work" id="work" aria-label="Selected frames">
+      <div class="work-head">
+        <p class="work-label mono-cap mask-line"><span>selected work</span></p>
+        <h2 class="work-title mask-line"><span style="--d:.1s">FRAMES</span></h2>
+        <div class="work-filters" role="tablist" aria-label="Filter frames by category">
+          <button class="work-filter-btn active" data-filter="all" role="tab" aria-selected="true">[ all ]</button>
+          <button class="work-filter-btn" data-filter="portrait" role="tab" aria-selected="false">[ portraits ]</button>
+          <button class="work-filter-btn" data-filter="street" role="tab" aria-selected="false">[ street ]</button>
+          <button class="work-filter-btn" data-filter="travel" role="tab" aria-selected="false">[ travel ]</button>
+          <button class="work-filter-btn" data-filter="astro" role="tab" aria-selected="false">[ astro ]</button>
+        </div>
+      </div>
+
+      <!-- LEAD SHOWREEL / VISUAL FILM (plays first above all photos) -->
+      <div class="work-featured-reel" aria-label="Featured Visual Film">
+        <div class="frm-box ar-169">
+          <iframe
+            src="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1"
+            title="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="work-featured-cap">
+          <span><b>[00]</b> [visual film — jo mere ghar kabhi nahi aayenge]</span>
+          <span>[ showreel · play with audio ]</span>
+        </p>
+      </div>
+
+      <div class="work-grid" id="grid">
+        <noscript><p class="noscript-note">Enable JavaScript to develop the roll.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= BEFORE/AFTER GRADE SLIDER ================= -->
+    <section class="grade" id="grade" aria-label="Colour grading">
+      <div class="grade-video" aria-hidden="true">
+        <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="./assets/images/grade-poster.jpg">
+          <source src="./assets/videos/grade.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="grade-scrim" aria-hidden="true"></div>
+
+      <div class="grade-head">
+        <p class="grade-label mono-cap mask-line"><span>cinematography, photography &amp; color grading</span></p>
+        <h2 class="grade-title mask-line"><span style="--d:.1s">THE GRADE</span></h2>
+        <p class="grade-sub mask-line"><span style="--d:.25s">[ photo editing · video editing · s-log3 → resolve · drag the wipe ]</span></p>
+      </div>
+
+      <div class="ba" id="ba" style="--pos: 50%">
+        <!-- Fixed: use existing gallery images for before/after -->
+        <img class="ba-before" src="./assets/images/portrait.jpg" alt="Flat S-Log3 frame" loading="lazy" />
+        <img class="ba-after" src="./assets/images/portrait.jpg" alt="Graded film-look frame" loading="lazy" />
+        <div class="ba-handle" aria-hidden="true"><span></span></div>
+        <span class="ba-tag ba-tag-log mono-cap">[ s-log3 · flat ]</span>
+        <span class="ba-tag ba-tag-grade mono-cap">[ film grade · resolve ]</span>
+        <input type="range" id="baRange" min="0" max="100" value="50" step="0.5" aria-label="Compare flat S-Log3 footage with the graded result" />
+      </div>
+    </section>
+
+    <!-- ================= TECH STRIP — dark cherry, numbered rows ================= -->
+    <section class="tech" id="tech" aria-label="Creative engineering">
+      <div class="tech-head">
+        <p class="tech-label mono-cap mask-line"><span>creative engineering</span></p>
+        <h2 class="tech-title mask-line"><span style="--d:.1s">SYSTEMS</span></h2>
+        <p class="tech-sub mask-line"><span style="--d:.25s">[ when the story needs a system, not a camera ]</span></p>
+      </div>
+      <div class="tech-strip" id="techStrip">
+        <!-- injected by script.js -->
+      </div>
+    </section>
+
+    <!-- ================= CONTACT / FOOTER — warm cream band ================= -->
+    <footer class="contact" id="contact" aria-label="Contact">
+      <div class="contact-inner">
+        <p class="contact-label mono-cap mask-line"><span>get in touch</span></p>
+        <h2 class="contact-title">
+          <span class="mask-line"><span>let's</span></span>
+          <span class="mask-line"><span style="--d:.12s"><em>roll.</em></span></span>
+        </h2>
+        <div class="contact-links">
+          <a class="contact-mail" href="mailto:nishantpratap7080@gmail.com">nishantpratap7080@gmail.com</a>
+          <div class="contact-social mono-cap">
+            <!-- TODO: replace with your real handles -->
+            <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener">[ instagram ]</a>
+            <a href="https://github.com/nishantpratap7080-ops" target="_blank" rel="noopener">[ github ]</a>
+            <a href="https://wa.me/917080736571" target="_blank" rel="noopener">[ whatsapp ]</a>
+          </div>
+        </div>
+        <p class="contact-copy mono-cap">© <span id="year">2026</span> nishant pratap singh · commissions open worldwide · cinema &amp; visual storytelling</p>
+        <a class="back-top" href="#top">[ ↑ back to top ]</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Frame detail" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close (Esc)">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous (←)">←</button>
+    <figure class="lb-stage">
+      <div class="lb-frame" id="lbFrame"><img id="lbImg" alt="" /></div>
+      <figcaption class="mono-cap lb-count" id="lbCount"></figcaption>
+    </figure>
+    <aside class="lb-meta" id="lbMeta"></aside>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next (→)">→</button>
+  </div>
+
+
+  <!-- ================= CONTACT / BOOKING MODAL ================= -->
+  <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-label="Book a shoot or inquire" hidden>
+    <div class="contact-modal-card">
+      <button class="contact-modal-close" id="contactModalClose" aria-label="Close">✕</button>
+      <p class="mono-cap" id="contactModalTag">[ book a shoot ]</p>
+      <h3 id="contactModalTitle">LET'S ROLL</h3>
+      <p class="mono-cap" id="contactModalService">commissions · editorial · events · portraits</p>
+      <div class="contact-modal-rows">
+        <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener"><span>instagram</span><span>@nishantpr.singh ↗</span></a>
+        <a href="mailto:nishantpratap7080@gmail.com" id="contactModalMail"><span>email</span><span>nishantpratap7080@gmail.com ↗</span></a>
+        <a href="https://wa.me/917080736571" target="_blank" rel="noopener"><span>whatsapp</span><span>+91 7080736571 ↗</span></a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= RIGHT-SIDE POEM DRAWER ================= -->
+  <div class="poem-backdrop" id="poemBackdrop" aria-hidden="true"></div>
+  <aside class="poem-drawer" id="poemDrawer" role="dialog" aria-modal="true" aria-label="Jo Mere Ghar Kabhi Nahi Aayenge — lines by Vinod Kumar Shukla" aria-hidden="true">
+    <button class="poem-drawer-close" id="poemClose" aria-label="Close (Esc)">✕</button>
+
+    <div class="poem-drawer-top">
+      <p class="poem-drawer-label mono-cap">[ visual film ]</p>
+    </div>
+
+    <!-- VISUAL FILM EMBED (with audio) -->
+    <div class="poem-film-wrap" aria-label="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge">
+      <iframe
+        id="poemFilmFrame"
+        src=""
+        data-src="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1"
+        title="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="poem-film-caption">
+      <span>[ visual film · play with audio ]</span>
+      <a class="poem-yt-link" href="https://www.youtube.com/watch?v=RfIBu9ep4cc" target="_blank" rel="noopener">[ open on youtube ↗ ]</a>
+    </p>
+
+    <!-- ENGLISH PANEL (Hinglish / Roman transliteration) -->
+    <div class="poem-panel active" id="poemEn" role="tabpanel">
+      <div class="poem-drawer-title-wrap">
+        <h3 class="poem-drawer-title-en">Jo Mere Ghar Kabhi Nahi Aayenge</h3>
+        <p class="poem-drawer-subtitle">जो मेरे घर कभी नहीं आएँगे</p>
+      </div>
+      <div class="poem-drawer-body en">
+        <p class="poem-stanza" style="--sd:.08s">Jo mere ghar kabhi nahi aayenge<br>main unse milne</p>
+        <p class="poem-stanza" style="--sd:.14s">unke paas chala jaunga.<br>Ek ufanati nadi kabhi nahi aayegi mere ghar</p>
+        <p class="poem-stanza" style="--sd:.20s">nadi jaise logon se milne<br>nadi kinare jaunga</p>
+        <p class="poem-stanza" style="--sd:.26s">kuch tairunga aur doob jaunga<br>pahad, teele, chattanein, talaab</p>
+        <p class="poem-stanza" style="--sd:.32s">asankhya ped khet<br>kabhi nahi aayenge mere ghar</p>
+        <p class="poem-stanza" style="--sd:.38s">khet-khalihanon jaise logon se milne<br>gaanv-gaanv, jangal-galiyan jaunga.</p>
+        <p class="poem-stanza" style="--sd:.44s">Jo lagataar kaam mein lage hain<br>main fursat se nahi</p>
+        <p class="poem-stanza" style="--sd:.50s">unse ek zaroori kaam ki tarah<br>milta rahunga—</p>
+        <p class="poem-stanza" style="--sd:.56s">ise main akeli aakhiri iccha ki tarah<br>sabse pehli iccha rakhna chahunga.</p>
+      </div>
+    </div>
+
+    <p class="poem-drawer-author">lines by Vinod Kumar Shukla</p>
+  </aside>
+
+
+  <!-- ================= RIGHT-SIDE RESUME / DOSSIER DRAWER ================= -->
+  <div class="resume-backdrop" id="resumeBackdrop" aria-hidden="true"></div>
+  <aside class="resume-drawer" id="resumeDrawer" role="dialog" aria-modal="true" aria-label="Resume and Dossier — Nishant Pratap Singh" aria-hidden="true">
+    <button class="resume-drawer-close" id="resumeClose" aria-label="Close (Esc)">✕</button>
+
+    <div class="resume-header">
+      <p class="resume-eyebrow mono-cap">[ dossier · curriculum vitae ]</p>
+      <h3 class="resume-name">Nishant Pratap Singh</h3>
+      <p class="resume-role">Visual Storytelling · Cinematography · Computer &amp; Data Science</p>
+      <div class="resume-meta-row">
+        <span>Prayagraj, UP, India</span>
+        <span>·</span>
+        <a href="mailto:nishantpratap7080@gmail.com">nishantpratap7080@gmail.com</a>
+        <span>·</span>
+        <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener">@nishantpr.singh</a>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.06s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">01</span>
+        <h4 class="resume-sec-title">Education</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">B.Tech, Computer Science &amp; Engineering</p>
+          <span class="resume-item-date">Expected 2029</span>
+        </div>
+        <p class="resume-item-sub">United College of Engineering &amp; Research (UCER), Prayagraj · AKTU</p>
+        <p class="resume-item-desc">Cumulative CGPA: 7.52 across first two semesters.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">BS, Data Science &amp; Applications (Online)</p>
+          <span class="resume-item-date">Jan 2026 – Present</span>
+        </div>
+        <p class="resume-item-sub">Indian Institute of Technology (IIT) Madras</p>
+        <p class="resume-item-desc">Qualified Foundation Level (Jan 2026 intake).</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Senior Secondary (Class XII) &amp; Secondary (Class X)</p>
+          <span class="resume-item-date">2022 – 2024</span>
+        </div>
+        <p class="resume-item-sub">St. Xavier's Sr. Sec. School, Kadipur, Sultanpur · CBSE</p>
+        <p class="resume-item-desc">Class XII: 82% (2024) · Class X: 96% (2022). Sports Captain &amp; House Captain for two consecutive years.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.12s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">02</span>
+        <h4 class="resume-sec-title">Visual Storytelling &amp; Leadership</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Independent Cinematographer &amp; Colorist</p>
+          <span class="resume-item-date">Ongoing</span>
+        </div>
+        <p class="resume-item-sub">Street · Documentary · Stage · Portrait · Astrophotography</p>
+        <p class="resume-item-desc">Directing short visual films, editorial portraits, album cover shoots, and S-Log3 color grading workflows in DaVinci Resolve &amp; Adobe Lightroom.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Founder &amp; Organizer — Abhivyakti Theatre Society</p>
+          <span class="resume-item-date">Nov 2026</span>
+        </div>
+        <p class="resume-item-sub">UCER Auditorium</p>
+        <p class="resume-item-desc">Launched the college theatre society and staged its inaugural bilingual showcase, <em>A Tale Told Twice</em>.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Founding Organizer &amp; Media Producer</p>
+          <span class="resume-item-date">2026</span>
+        </div>
+        <p class="resume-item-sub">UCER Communication Cell &amp; AWS Student Builder Group</p>
+        <p class="resume-item-desc">Produced documentary recaps, promotional media, and stage coverage for <em>The Employability Quotient</em>, <em>Aarambh 2026</em>, <em>The Art of Rhetoric 2.0</em>, and AWS virtual workshops. Core team Social Media Management coordinator.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Heritage &amp; Street Photowalks</p>
+          <span class="resume-item-date">Late 2026</span>
+        </div>
+        <p class="resume-item-sub">Lucknow &amp; Varanasi</p>
+        <p class="resume-item-desc">Curated visual series <em>शाम-ए-लखनऊ</em> with Perspective Lucknow and heritage studies across Sarnath, Varanasi.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.18s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">03</span>
+        <h4 class="resume-sec-title">Engineering &amp; Research</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Summer School Intern — Data Science &amp; AI</p>
+          <span class="resume-item-date">Jun – Jul 2026</span>
+        </div>
+        <p class="resume-item-sub">IIT Jammu · Techible · I3C</p>
+        <p class="resume-item-desc">Built the <em>Solar Flare Prediction &amp; Operational Risk Engine</em> (Random Forest, 1,066 UCI sunspot observations, 3-tier alert engine) and co-developed the <em>ML Algorithmic Trading Strategy &amp; Backtesting Framework</em> (57.14% precision, 23.66% cumulative return on 5 yrs AAPL data).</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">UPI-Sentinel (Smart India Hackathon Prototype)</p>
+          <span class="resume-item-date">Aug 2026</span>
+        </div>
+        <p class="resume-item-sub">Node.js · FastAPI · MongoDB · Scikit-Learn · Solidity</p>
+        <p class="resume-item-desc">Real-time ML fraud scoring paired with a Solidity smart contract for cross-bank threat sharing.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">DuoStudy</p>
+          <span class="resume-item-date">Sep 2026</span>
+        </div>
+        <p class="resume-item-sub">HTML · CSS · JavaScript · Supabase · GitHub Pages</p>
+        <p class="resume-item-desc">Custom co-study accountability web app with synchronized timers, syllabus tracking, and shared calendars.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.24s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">04</span>
+        <h4 class="resume-sec-title">Toolkit</h4>
+      </div>
+      <div class="resume-skills-grid">
+        <div class="resume-skill-group">
+          <h4>Cinema &amp; Visuals</h4>
+          <p>DaVinci Resolve, Adobe Lightroom, Canva, Sony ZV-E10 (S-Log3), Astrophotography</p>
+        </div>
+        <div class="resume-skill-group">
+          <h4>Code &amp; Data</h4>
+          <p>Python, C, HTML/CSS/JS, Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn, Git/GitHub, Linux</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-footer">
+      <span class="mono-cap" style="color:var(--ink-soft);">[ available for commissions &amp; collaborations ]</span>
+      <button class="resume-print-btn" id="resumePrintBtn" type="button">[ print / save pdf ]</button>
+    </div>
+  </aside>
+
+  <script>
+/* ============================================================
+   NISHANT PRATAP SINGH — Cinematographer & DoP
+   Cinematic noir · full-bleed video bands · kinetic motion
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) CONFIG
+   ------------------------------------------------------------ */
+const CONTACT_EMAIL = "nishantpratap7080@gmail.com";
+
+/* ------------------------------------------------------------
+   2) PROJECTS — selected work grid (images first, text last)
+   Updated with real projects and captions per spec
+   ------------------------------------------------------------
+   • kind: "wide" (16:9, span 7) | "tall" (9:16, span 5) | "wide2" (3:2, span 6)
+           | "trip" (triptych 3×9:16, span 12) | "close" (2.39:1, span 12)
+   • video: optional YouTube/Vimeo embed URL for lightbox
+   ------------------------------------------------------------ */
+const PROJECTS = [
+  /* Row 1: 3 photos */
+  { title: "the gaze", cat: "other", kind: "third", ar: "43",
+    img: "./assets/images/the-gaze.jpg",
+    cap: "[scene 01 — the gaze]", year: "2026" },
+
+  { title: "star trails", cat: "astro", kind: "third", ar: "43",
+    img: "./assets/images/star-trails.jpg",
+    cap: "[star trails — night sky]", year: "2026" },
+
+  { title: "warm silhouette", cat: "other", kind: "third", ar: "43",
+    img: "./assets/images/warm-silhouette.jpg",
+    cap: "[golden hour silhouette]", year: "2026" },
+
+  /* Row 2: 2 photos */
+  { title: "cover 01", cat: "other", kind: "half", ar: "169",
+    img: "./assets/images/cover-01.jpg",
+    cap: "[visual direction — portrait]", year: "2026" },
+
+  { title: "echoes in grey", cat: "street", kind: "half", ar: "169",
+    img: "./assets/images/street-01.jpg",
+    cap: "[where the light bends back]", year: "2026" },
+
+  /* Row 3: 3 photos */
+  { title: "street 02", cat: "street", kind: "third", ar: "43",
+    img: "./assets/images/street-02.jpg",
+    cap: "[street documentary — sepia]", year: "2026" },
+
+  { title: "goalpost noir", cat: "other", kind: "third", ar: "43",
+    img: "./assets/images/goalpost-noir.jpg",
+    cap: "[high-contrast silhouette]", year: "2026" },
+
+  { title: "motion blur", cat: "street", kind: "third", ar: "43",
+    img: "./assets/images/motion-blur.jpg",
+    cap: "[sepia motion — wet road]", year: "2026" },
+
+  /* Row 4: 2 photos */
+  { title: "last light", cat: "travel", kind: "half", ar: "169",
+    img: "./assets/images/travel-01.jpg",
+    cap: "[holding on to the amber hour]", year: "2026" },
+
+  { title: "between takes", cat: "other", kind: "half", ar: "169",
+    img: "./assets/images/portrait-01.jpg",
+    cap: "[stillness behind the lens]", year: "2026" },
+
+  /* Row 5: 3 photos */
+  { title: "soft altitude", cat: "travel", kind: "third", ar: "43",
+    img: "./assets/images/mountain-rabbits.jpg",
+    cap: "[gentle stillness in the hills]", year: "2026" },
+
+  { title: "perched in silence", cat: "travel", kind: "third", ar: "43",
+    img: "./assets/images/pigeon-hat.jpg",
+    cap: "[unspoken company — the hills]", year: "2026" },
+
+  { title: "prayer flags shop", cat: "travel", kind: "third", ar: "43",
+    img: "./assets/images/prayer-flags-shop.jpg",
+    cap: "[market — prayers & colour]", year: "2026" },
+
+  /* Row 6: 1 big feature frame (full width) */
+  { title: "mountain flags", cat: "travel", kind: "strip", ar: "239",
+    img: "./assets/images/mountain-flags.jpg",
+    cap: "[silence across the ridge]", year: "2026" },
+
+  /* Row 7: 2 photos */
+  { title: "goalpost study", cat: "other", kind: "half", ar: "169",
+    img: "./assets/images/goalpost-silhouette.jpg",
+    cap: "[monochrome — stillness]", year: "2025" },
+
+  { title: "crescent & clouds", cat: "astro", kind: "half", ar: "169",
+    img: "./assets/images/crescent-clouds.jpg",
+    cap: "[night sky — crescent moon]", year: "2025" },
+
+  /* Row 8: 2 photos */
+  { title: "fog paths", cat: "street", kind: "half", ar: "169",
+    img: "./assets/images/fog-paths.jpg",
+    cap: "[i walk the paths we used to take]", year: "2026" },
+
+  { title: "birds on a wire", cat: "other", kind: "half", ar: "169",
+    img: "./assets/images/birds-wire.jpg",
+    cap: "[minimalist wire study]", year: "2026" },
+
+  /* Row 9: 2 photos */
+  { title: "held between two", cat: "other", kind: "half", ar: "169",
+    img: "./assets/images/jammu-01.jpg",
+    cap: "[a quiet offering — flower in hand]", year: "2026" },
+
+  { title: "starry trails", cat: "astro", kind: "half", ar: "169",
+    img: "./assets/images/tale-told-twice.jpg",
+    cap: "[starry trails — night sky]", year: "2026" },
+
+  /* Row 10: 2 photos */
+  { title: "river birds", cat: "travel", kind: "half", ar: "169",
+    img: "./assets/images/river-birds.jpg",
+    cap: "[riverbank — quiet flight]", year: "2026" },
+
+  { title: "river cycle", cat: "travel", kind: "half", ar: "169",
+    img: "./assets/images/river-cycle.jpg",
+    cap: "[riverbank — evening commute]", year: "2026" },
+
+  /* Row 11: 3 photos */
+  { title: "journal hand", cat: "other", kind: "third", ar: "43",
+    img: "./assets/images/journal-hand.jpg",
+    cap: "[notes between frames]", year: "2026" },
+
+  { title: "warm table", cat: "other", kind: "third", ar: "43",
+    img: "./assets/images/warm-table.jpg",
+    cap: "[ambient light study]", year: "2026" },
+
+  { title: "feeling portrait", cat: "portrait", kind: "third", ar: "43",
+    img: "./assets/images/feeling-portrait.jpg",
+    cap: "[photography is a way of feeling]", year: "2026" },
+
+  /* Moving video interlude */
+  { title: "motion study 03", cat: "street", kind: "half", ar: "169",
+    videoSrc: "./assets/videos/frame.mp4",
+    poster: "./assets/images/phi-frame-poster.jpg",
+    cap: "[moving frame — reading the frame]", year: "2026" },
+
+  { title: "motion study 04", cat: "travel", kind: "half", ar: "169",
+    videoSrc: "./assets/videos/seeing.mp4",
+    poster: "./assets/images/phi-seeing-poster.jpg",
+    cap: "[moving frame — the art of seeing]", year: "2026" },
+
+  /* Row 12: 1 closing big frame (full width) */
+  { title: "portrait", cat: "portrait", kind: "strip", ar: "239",
+    img: "./assets/images/portrait.jpg",
+    cap: "[portrait]", year: "2026" },
+];
+
+/* ------------------------------------------------------------
+   3) TECH — creative engineering strip (numbered 01–04)
+   ------------------------------------------------------------ */
+const TECH = [
+  { num: "01", name: "DuoStudy",
+    tags: "github pages · supabase · javascript",
+    live: "https://nishantpratap7080-ops.github.io/Duostudy/",
+    img: "./assets/images/duostudy.jpg" },
+  { num: "02", name: "UPI-Sentinel",
+    tags: "node · fastapi · mongodb · solidity",
+    live: "https://github.com/nishantpratap7080-ops",
+    img: "./assets/images/upi-sentinel.jpg" },
+  { num: "03", name: "Algo Backtester",
+    tags: "python · pandas · numpy",
+    live: "https://github.com/nishantpratap7080-ops",
+    img: "./assets/images/algo-backtester.jpg" },
+  { num: "04", name: "Solar Flare Engine",
+    tags: "python · scikit-learn",
+    live: "https://github.com/nishantpratap7080-ops",
+    img: "./assets/images/solar-flare.jpg" },
+];
+
+/* ------------------------------------------------------------
+   4) SERVICES — mapping for form pre-selection
+   ------------------------------------------------------------ */
+const SERVICE_MAP = {
+  portraits: "portraits — travel shoots",
+  cinematography: "cinematography & reels",
+  events: "event filming & coverage",
+  "album-shoots": "album cover shoots & visual direction"
+};
+
+/* ------------------------------------------------------------
+   5) BEHAVIOUR
+   ------------------------------------------------------------ */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- header active link ---------- */
+const siteHead = $("#siteHead");
+addEventListener("scroll", () => siteHead.classList.toggle("scrolled", scrollY > 40), { passive: true });
+
+const navLinks = $$(".site-nav a");
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, { rootMargin: "-40% 0px -55% 0px" });
+navLinks.forEach(a => { const href = a.getAttribute("href"); if (href && href.startsWith("#")) { const s = $(href); if (s) navObserver.observe(s); } });
+
+/* ---------- masked staggered text reveals (replay on scroll up/down) ---------- */
+const maskObserver = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add("in-view");
+      maskObserver.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+$$(".mask-line").forEach(el => maskObserver.observe(el));
+
+/* ---------- frame reveal + stagger (replay on scroll up/down) ---------- */
+const frmObserver = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      // stagger delay based on position in viewport
+      const batch = entries.filter(e => e.isIntersecting);
+      batch.sort((a, b) =>
+        a.boundingClientRect.top - b.boundingClientRect.top ||
+        a.boundingClientRect.left - b.boundingClientRect.left
+      );
+      batch.forEach((be, i) => {
+        be.target.style.setProperty("--d", (i * 0.09) + "s");
+        be.target.classList.add("in-view");
+        frmObserver.unobserve(be.target);
+      });
+    }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+
+/* ---------- scroll-linked parallax inside frames (rAF-batched) ---------- */
+const parallaxFrames = [];
+function initParallax() {
+  parallaxFrames.length = 0;
+  $$(".frm-box").forEach(box => {
+    const media = $("img, video", box);
+    if (media) parallaxFrames.push({ box, media });
+  });
+}
+function updateParallax() {
+  const wh = innerHeight;
+  for (const { box, media } of parallaxFrames) {
+    const r = box.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > wh + 100) continue;
+    const p = (wh - r.top) / (wh + r.height);   // 0→1 through viewport
+    media.style.setProperty("--ty", ((p - 0.5) * -30).toFixed(1) + "px");
+  }
+}
+let ticking = false;
+addEventListener("scroll", () => {
+  if (!ticking && !reduced) {
+    requestAnimationFrame(() => { updateParallax(); ticking = false; });
+    ticking = true;
+  }
+}, { passive: true });
+
+/* ---------- magnetic cursor ---------- */
+const cursor = $("#cursor");
+const cursorLabel = $("#cursorLabel");
+if (cursor && matchMedia("(pointer: fine)").matches && !reduced) {
+  let mx = -100, my = -100, cx = -100, cy = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  (function loop() {
+    cx += (mx - cx) * 0.16;
+    cy += (my - cy) * 0.16;
+    cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  })();
+
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest("a, button, .frm, .craft-card, .ba, .service-inquire, .shukla-btn");
+    if (!t) return;
+    cursor.classList.add("hovered");
+    cursorLabel.textContent =
+      t.classList.contains("frm") ? "[VIEW]" :
+      t.classList.contains("craft-card") ? "[PREVIEW]" :
+      t.classList.contains("ba") ? "[DRAG]" :
+      t.classList.contains("service-inquire") ? "[INQUIRE]" :
+      t.classList.contains("shukla-btn") ? "[PLAY]" : "[PLAY]";
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest("a, button, .frm, .craft-card, .ba, .service-inquire, .shukla-btn")) {
+      cursor.classList.remove("hovered");
+      cursorLabel.textContent = "";
+    }
+  });
+}
+
+/* ---------- render: selected work grid ---------- */
+const grid = $("#grid");
+
+const AR_CLASS = { "169": "ar-169", "916": "ar-916", "11": "ar-11", "32": "ar-32", "43": "ar-43", "239": "ar-239" };
+const SPAN = { third: "w-third", half: "w-half", wide: "w-wide", tall: "w-tall", wide2: "w-wide2", trip: "w-strip", strip: "w-strip", close: "w-close" };
+
+function frmBoxHTML(p, idx) {
+  const imgs = p.kind === "trip"
+    ? `<div class="trip">${p.imgs.map((src, i) => `
+        <div class="frm-box ${AR_CLASS[p.ar]}" data-idx="${idx}" data-sub="${i}">
+          <img src="${src}" alt="${p.title} — frame ${i + 1}" loading="lazy" />
+          <div class="frm-veil"><span class="mono-cap">[ ${p.cap.replace(/[\[\]]/g, "")} · ${p.year} ]</span></div>
+        </div>`).join("")}</div>`
+    : p.videoSrc
+    ? `<div class="frm-box ${AR_CLASS[p.ar]}" data-idx="${idx}">
+         <video autoplay muted loop playsinline preload="metadata" poster="${p.poster || ''}" src="${p.videoSrc}"></video>
+         <div class="frm-veil"><span class="mono-cap">[ ${p.cap.replace(/[\[\]]/g, "")} · ${p.year} ]</span></div>
+       </div>`
+    : `<div class="frm-box ${AR_CLASS[p.ar]}" data-idx="${idx}">
+         <img src="${p.img}" alt="${p.title}" loading="lazy" />
+         <div class="frm-veil"><span class="mono-cap">[ ${p.cap.replace(/[\[\]]/g, "")} · ${p.year} ]</span></div>
+       </div>`;
+  return `
+    <figure class="frm ${SPAN[p.kind]}" data-kind="${p.kind}" data-cat="${p.cat || 'all'}" tabindex="0" role="button"
+            aria-label="${p.title}, ${p.year}">
+      ${imgs}
+      <figcaption class="frm-sub"><b>[${String(idx + 1).padStart(2, "0")}]</b> ${p.cap}</figcaption>
+    </figure>`;
+}
+
+grid.innerHTML = PROJECTS.map(frmBoxHTML).join("");
+
+/* ---------- render: tech strip (clean typographic, no photo placeholders) ---------- */
+$("#techStrip").innerHTML = TECH.map(t => `
+  <div class="tech-build" role="article" aria-label="${t.name}">
+    <span class="tech-num">${t.num}</span>
+    <span class="tech-name" style="display:block; margin-top:1.2rem; font-size:0.95rem;">${t.name}</span>
+    <span class="tech-tags" style="margin-top:0.5rem;">[${t.tags}]</span>
+  </div>`).join("");
+
+
+/* ---------- category filter tabs above FRAMES ---------- */
+$$(".work-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    $$(".work-filter-btn").forEach(b => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+    });
+    $$(".frm", grid).forEach(card => {
+      const show = f === "all" || card.dataset.cat === f;
+      card.classList.toggle("hidden", !show);
+      if (show) card.classList.add("in-view");
+    });
+    initParallax();
+    updateParallax();
+  });
+});
+
+/* ---------- craft band hover preview ---------- */
+const craftPreview = $("#craftPreview");
+const craftPreviewImg = $("#craftPreviewImg");
+$$(".craft-card").forEach(card => {
+  card.addEventListener("mouseenter", () => {
+    craftPreviewImg.src = card.dataset.img;
+    craftPreview.classList.add("active");
+  });
+  card.addEventListener("mouseleave", () => {
+    craftPreview.classList.remove("active");
+  });
+  card.addEventListener("focus", () => {
+    craftPreviewImg.src = card.dataset.img;
+    craftPreview.classList.add("active");
+  });
+  card.addEventListener("blur", () => {
+    craftPreview.classList.remove("active");
+  });
+});
+
+/* ---------- contact / booking modal ---------- */
+const contactModal = $("#contactModal");
+const contactModalClose = $("#contactModalClose");
+const contactModalService = $("#contactModalService");
+const contactModalMail = $("#contactModalMail");
+
+function openContactModal(serviceText) {
+  const label = serviceText || "commissions · editorial · events · portraits";
+  contactModalService.textContent = label;
+  const subject = encodeURIComponent(`inquiry — ${label}`);
+  contactModalMail.href = `mailto:${CONTACT_EMAIL}?subject=${subject}`;
+  contactModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  contactModalClose.focus();
+}
+function closeContactModal() {
+  contactModal.hidden = true;
+  document.body.style.overflow = "";
+}
+contactModalClose.addEventListener("click", closeContactModal);
+contactModal.addEventListener("click", e => { if (e.target === contactModal) closeContactModal(); });
+addEventListener("keydown", e => { if (!contactModal.hidden && e.key === "Escape") closeContactModal(); });
+
+/* ---------- services inquire buttons ---------- */
+$$(".service-inquire").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    const service = SERVICE_MAP[btn.dataset.service] || "general inquiry";
+    openContactModal(service);
+  });
+});
+
+/* ---------- lightbox ---------- */
+const lightbox = $("#lightbox");
+const lbImg = $("#lbImg");
+const lbMeta = $("#lbMeta");
+const lbCount = $("#lbCount");
+const lbFrame = $("#lbFrame");
+let currentIndex = -1, lastFocused = null;
+
+function openLightbox(i, sub = 0) {
+  currentIndex = i;
+  renderLightbox(sub);
+  lastFocused = document.activeElement;
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#lbClose").focus();
+}
+function closeLightbox() {
+  lightbox.hidden = true;
+  document.body.style.overflow = "";
+  if (lastFocused) lastFocused.focus();
+}
+function step(dir) {
+  currentIndex = (currentIndex + dir + PROJECTS.length) % PROJECTS.length;
+  renderLightbox(0);
+}
+function renderLightbox(sub = 0) {
+  const p = PROJECTS[currentIndex];
+  const src = p.kind === "trip" ? p.imgs[sub] : p.img;
+  lbCount.textContent = `[ ${String(currentIndex + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} ]`;
+  lbMeta.innerHTML = `
+    <span class="mono-cap">[${p.year}]</span>
+    <h3>${p.title}</h3>
+    <p class="lb-notes">${p.cap.replace(/[\[\]]/g, "")} · ${p.year}</p>
+    <dl class="lb-rows">
+      <div><dt>format</dt><dd>${p.kind === "trip" ? "triptych" : p.ar.replace("169", "16:9").replace("916", "9:16").replace("43", "4:3").replace("32", "3:2").replace("239", "2.39:1")}</dd></div>
+      ${p.camera ? `<div><dt>camera</dt><dd>${p.camera}</dd></div>` : ""}
+      ${p.grade ? `<div><dt>grade</dt><dd>${p.grade}</dd></div>` : ""}
+    </dl>`;
+  if (p.videoSrc && p.kind !== "trip") {
+    lbFrame.innerHTML = `<video controls autoplay loop playsinline src="${p.videoSrc}" poster="${p.poster || ''}"></video>`;
+  } else if (p.video && p.kind !== "trip") {
+    lbFrame.innerHTML = `<iframe src="${p.video}" allow="autoplay; fullscreen" allowfullscreen title="${p.title}"></iframe>`;
+  } else {
+    lbFrame.innerHTML = `<img id="lbImg" src="${src}" alt="${p.title}" />`;
+  }
+}
+
+grid.addEventListener("click", e => {
+  const box = e.target.closest(".frm-box");
+  if (!box) return;
+  openLightbox(+box.dataset.idx, +(box.dataset.sub || 0));
+});
+grid.addEventListener("keydown", e => {
+  const frm = e.target.closest(".frm");
+  if (frm && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    openLightbox(+$(".frm-box", frm).dataset.idx);
+  }
+});
+
+$("#lbClose").addEventListener("click", closeLightbox);
+$("#lbPrev").addEventListener("click", () => step(-1));
+$("#lbNext").addEventListener("click", () => step(1));
+addEventListener("keydown", e => {
+  if (lightbox.hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+
+/* ---------- reel button → video modal ---------- */
+$("#reelBtn").addEventListener("click", () => {
+  const url = $("#reelBtn").dataset.video;
+  if (url) {
+    const iframe = clipModal.querySelector("iframe");
+    iframe.dataset.orig = iframe.dataset.orig || iframe.src;
+    iframe.src = url;
+    clipModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+});
+
+/* ---------- book a shoot button ---------- */
+$("#bookBtn").addEventListener("click", () => openContactModal("book a shoot"));
+
+/* ---------- shukla modal ---------- */
+const clipModal = $("#clipModal");
+const modalClose = $("#modalClose");
+/* ---------- right-side poem drawer ---------- */
+const poemBtn = $("#poemBtn");
+const poemDrawer = $("#poemDrawer");
+const poemBackdrop = $("#poemBackdrop");
+const poemClose = $("#poemClose");
+
+const poemFilmFrame = $("#poemFilmFrame");
+function openPoemDrawer() {
+  if (poemFilmFrame && !poemFilmFrame.getAttribute("src")) {
+    poemFilmFrame.setAttribute("src", poemFilmFrame.dataset.src);
+  }
+  poemDrawer.classList.add("open");
+  poemBackdrop.classList.add("open");
+  poemDrawer.setAttribute("aria-hidden", "false");
+  poemBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  poemClose.focus();
+}
+function closePoemDrawer() {
+  if (poemFilmFrame) {
+    poemFilmFrame.setAttribute("src", "");
+  }
+  poemDrawer.classList.remove("open");
+  poemBackdrop.classList.remove("open");
+  poemDrawer.setAttribute("aria-hidden", "true");
+  poemBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (poemBtn) poemBtn.focus();
+}
+if (poemBtn) poemBtn.addEventListener("click", openPoemDrawer);
+if (poemClose) poemClose.addEventListener("click", closePoemDrawer);
+if (poemBackdrop) poemBackdrop.addEventListener("click", closePoemDrawer);
+addEventListener("keydown", e => {
+  if (poemDrawer && poemDrawer.classList.contains("open") && e.key === "Escape") {
+    closePoemDrawer();
+  }
+});
+modalClose.addEventListener("click", () => {
+  clipModal.hidden = true;
+  document.body.style.overflow = "";
+  // reset iframe src to stop video
+  const iframe = clipModal.querySelector("iframe");
+  iframe.src = iframe.src;
+});
+clipModal.addEventListener("click", e => {
+  if (e.target === clipModal) {
+    clipModal.hidden = true;
+    document.body.style.overflow = "";
+    const iframe = clipModal.querySelector("iframe");
+    iframe.src = iframe.src;
+  }
+});
+addEventListener("keydown", e => {
+  if (!clipModal.hidden && e.key === "Escape") {
+    clipModal.hidden = true;
+    document.body.style.overflow = "";
+    const iframe = clipModal.querySelector("iframe");
+    iframe.src = iframe.src;
+  }
+});
+
+/* ---------- before / after slider ---------- */
+const ba = $("#ba");
+const baRange = $("#baRange");
+function setBA(v) { ba.style.setProperty("--pos", v + "%"); baRange.value = v; }
+setBA(50);
+baRange.addEventListener("input", () => setBA(baRange.value));
+
+let dragging = false;
+function baFromX(clientX) {
+  const r = ba.getBoundingClientRect();
+  setBA(Math.min(100, Math.max(0, ((clientX - r.left) / r.width) * 100)));
+}
+ba.addEventListener("pointerdown", e => {
+  if (e.pointerType === "touch") return;   // native range handles touch
+  dragging = true;
+  baFromX(e.clientX);
+  baRange.focus();
+});
+addEventListener("pointermove", e => { if (dragging) baFromX(e.clientX); });
+addEventListener("pointerup", () => dragging = false);
+addEventListener("pointercancel", () => dragging = false);
+
+/* ---------- broken image fallback handler ---------- */
+function handleBrokenMedia(img) {
+  img.classList.add("broken");
+  img.removeAttribute("src");
+  img.removeAttribute("srcset");
+  img.alt = img.alt || "placeholder";
+  img.textContent = img.alt || "frame";
+}
+
+$$("img, video").forEach(media => {
+  media.addEventListener("error", () => handleBrokenMedia(media), { once: true });
+});
+
+
+/* ---------- pause off-screen videos for smooth scrolling ---------- */
+const vidObserver = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    const v = en.target;
+    if (en.isIntersecting) {
+      v.play && v.play().catch(() => {});
+    } else {
+      v.pause && v.pause();
+    }
+  });
+}, { rootMargin: "100px 0px" });
+$$("video").forEach(v => vidObserver.observe(v));
+
+
+/* ---------- right-side resume / dossier drawer ---------- */
+const resumeDrawer = $("#resumeDrawer");
+const resumeBackdrop = $("#resumeBackdrop");
+const resumeClose = $("#resumeClose");
+const navResumeBtn = $("#navResumeBtn");
+const heroResumeBtn = $("#heroResumeBtn");
+const resumePrintBtn = $("#resumePrintBtn");
+
+function openResumeDrawer(e) {
+  if (e) e.preventDefault();
+  resumeDrawer.classList.add("open");
+  resumeBackdrop.classList.add("open");
+  resumeDrawer.setAttribute("aria-hidden", "false");
+  resumeBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  resumeClose.focus();
+}
+function closeResumeDrawer() {
+  resumeDrawer.classList.remove("open");
+  resumeBackdrop.classList.remove("open");
+  resumeDrawer.setAttribute("aria-hidden", "true");
+  resumeBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+if (navResumeBtn) navResumeBtn.addEventListener("click", openResumeDrawer);
+if (heroResumeBtn) heroResumeBtn.addEventListener("click", openResumeDrawer);
+if (resumeClose) resumeClose.addEventListener("click", closeResumeDrawer);
+if (resumeBackdrop) resumeBackdrop.addEventListener("click", closeResumeDrawer);
+if (resumePrintBtn) resumePrintBtn.addEventListener("click", () => window.print());
+addEventListener("keydown", e => {
+  if (resumeDrawer && resumeDrawer.classList.contains("open") && e.key === "Escape") {
+    closeResumeDrawer();
+  }
+});
+
+/* ---------- init ---------- */
+$("#year").textContent = new Date().getFullYear();
+frmObserver.observe && $$(".frm").forEach(f => frmObserver.observe(f));
+$$(".mask-line").forEach(el => maskObserver.observe(el));
+initParallax();
+updateParallax();
+  </script>
+</body>
+</html>
