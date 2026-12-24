@@ -1856,12 +1856,7 @@ video.broken {
     <button class="poem-drawer-close" id="poemClose" aria-label="Close (Esc)">✕</button>
 
     <div class="poem-drawer-top">
-      <p class="poem-drawer-label mono-cap">[ कविता · poem ]</p>
-      <div class="poem-lang-toggle" role="tablist" aria-label="Select view or language">
-        <button class="poem-lang-btn active" data-lang="hi" role="tab" aria-selected="true">हिंदी</button>
-        <button class="poem-lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
-        <button class="poem-lang-btn" data-lang="film" role="tab" aria-selected="false">Film</button>
-      </div>
+      <p class="poem-drawer-label mono-cap">[ visual film ]</p>
     </div>
 
     <!-- VISUAL FILM EMBED (with audio) -->
@@ -1880,27 +1875,8 @@ video.broken {
       <a class="poem-yt-link" href="https://www.youtube.com/watch?v=RfIBu9ep4cc" target="_blank" rel="noopener">[ open on youtube ↗ ]</a>
     </p>
 
-    <!-- HINDI PANEL -->
-    <div class="poem-panel active" id="poemHi" role="tabpanel">
-      <div class="poem-drawer-title-wrap">
-        <h3 class="poem-drawer-title-hi">जो मेरे घर कभी नहीं आएँगे</h3>
-        <p class="poem-drawer-subtitle">Jo Mere Ghar Kabhi Nahi Aayenge</p>
-      </div>
-      <div class="poem-drawer-body">
-        <p class="poem-stanza" style="--sd:.08s">जो मेरे घर कभी नहीं आएँगे<br>मैं उनसे मिलने</p>
-        <p class="poem-stanza" style="--sd:.14s">उनके पास चला जाऊँगा।<br>एक उफनती नदी कभी नहीं आएगी मेरे घर</p>
-        <p class="poem-stanza" style="--sd:.20s">नदी जैसे लोगों से मिलने<br>नदी किनारे जाऊँगा</p>
-        <p class="poem-stanza" style="--sd:.26s">कुछ तैरूँगा और डूब जाऊँगा<br>पहाड़, टीले, चट्टानें, तालाब</p>
-        <p class="poem-stanza" style="--sd:.32s">असंख्य पेड़ खेत<br>कभी नहीं आएँगे मेरे घर</p>
-        <p class="poem-stanza" style="--sd:.38s">खेत-खलिहानों जैसे लोगों से मिलने<br>गाँव-गाँव, जंगल-गलियाँ जाऊँगा।</p>
-        <p class="poem-stanza" style="--sd:.44s">जो लगातार काम में लगे हैं<br>मैं फ़ुरसत से नहीं</p>
-        <p class="poem-stanza" style="--sd:.50s">उनसे एक ज़रूरी काम की तरह<br>मिलता रहूँगा—</p>
-        <p class="poem-stanza" style="--sd:.56s">इसे मैं अकेली आख़िरी इच्छा की तरह<br>सबसे पहली इच्छा रखना चाहूँगा।</p>
-      </div>
-    </div>
-
     <!-- ENGLISH PANEL (Hinglish / Roman transliteration) -->
-    <div class="poem-panel" id="poemEn" role="tabpanel">
+    <div class="poem-panel active" id="poemEn" role="tabpanel">
       <div class="poem-drawer-title-wrap">
         <h3 class="poem-drawer-title-en">Jo Mere Ghar Kabhi Nahi Aayenge</h3>
         <p class="poem-drawer-subtitle">जो मेरे घर कभी नहीं आएँगे</p>
@@ -2424,33 +2400,6 @@ function closePoemDrawer() {
   document.body.style.overflow = "";
   if (poemBtn) poemBtn.focus();
 }
-$$(".poem-lang-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const lang = btn.dataset.lang;
-    $$(".poem-lang-btn").forEach(b => {
-      const isActive = b === btn;
-      b.classList.toggle("active", isActive);
-      b.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-    const hiPanel = $("#poemHi");
-    const enPanel = $("#poemEn");
-    if (lang === "hi") {
-      enPanel.classList.remove("active");
-      hiPanel.classList.add("active");
-    } else if (lang === "en") {
-      hiPanel.classList.remove("active");
-      enPanel.classList.add("active");
-    } else {
-      hiPanel.classList.remove("active");
-      enPanel.classList.remove("active");
-      if (poemFilmFrame) {
-        poemFilmFrame.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-    poemDrawer.scrollTop = 0;
-  });
-});
-
 if (poemBtn) poemBtn.addEventListener("click", openPoemDrawer);
 if (poemClose) poemClose.addEventListener("click", closePoemDrawer);
 if (poemBackdrop) poemBackdrop.addEventListener("click", closePoemDrawer);
