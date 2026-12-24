@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1280" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nishant Pratap Singh — Cinematographer & DoP</title>
   <meta name="description" content="Nishant Pratap Singh — cinematographer, director of photography and colourist. Street, documentary, stage and astro work. Prayagraj, India." />
   <meta name="theme-color" content="#2E0E13" />
@@ -1484,6 +1484,146 @@ video.broken {
     rgba(243, 235, 217, 0.85) 55%,
     transparent 100%
   );
+}
+
+  
+/* ============================================================
+   ANDROID & MOBILE VISUAL FIXES (overrides)
+   ============================================================ */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 1080px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 11vw, 5.5rem);
+    white-space: normal;
+    line-height: 0.95;
+  }
+  .split-intro {
+    display: flex;
+    flex-direction: column;
+  }
+  .split-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 50vh;
+    min-height: 300px;
+  }
+  .split-media img,
+  .split-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .split-scrim {
+    background: linear-gradient(to top, rgba(46,14,19,0.55) 0%, transparent 60%);
+  }
+  .split-content {
+    width: 100%;
+    margin-left: 0;
+    min-height: auto;
+    padding: 3rem 1.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-head {
+    padding: 0.85rem 1rem;
+    gap: 0.5rem;
+    background: linear-gradient(to bottom, rgba(46,14,19,0.9), rgba(46,14,19,0.35), transparent);
+  }
+  .brand {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .site-nav {
+    gap: 0.45rem 0.75rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 68%;
+  }
+  .site-nav a {
+    font-size: 0.58rem;
+  }
+
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-video video,
+  .phi-video video,
+  .grade-video video,
+  .frm-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-content {
+    padding: 4rem 1.25rem 4.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.15rem, 11.5vw, 3.6rem);
+    white-space: normal;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .craft-word {
+    white-space: normal;
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+  }
+
+  .phi-band {
+    height: auto;
+    min-height: 60svh;
+    display: flex;
+    align-items: center;
+  }
+  .phi-content {
+    padding: 4.5rem 1.25rem;
+  }
+  .phi-word {
+    font-size: clamp(2.4rem, 12vw, 4rem);
+  }
+
+  .frm-box img {
+    height: 100%;
+    transform: none !important;
+  }
+  .work-grid {
+    padding: 0 1rem 4rem;
+    gap: 1.75rem 0;
+  }
+
+  .ba {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+  .ba-tag {
+    font-size: 0.52rem;
+    bottom: 0.6rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .event-reel {
+    padding: 0 1rem !important;
+  }
 }
 
   </style>
