@@ -6,6 +6,10 @@
   <title>Nishant Pratap Singh — Cinematographer & DoP</title>
   <meta name="description" content="Nishant Pratap Singh — cinematographer, director of photography and colourist. Street, documentary, stage and astro work. Prayagraj, India." />
   <meta name="theme-color" content="#2E0E13" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nishant Pratap Singh — Cinematographer & DoP" />
+  <meta property="og:description" content="Cinematographer, director of photography and colourist. Street, documentary, stage and astro work." />
+  <meta property="og:image" content="./assets/images/portrait.jpg" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232E0E13'/%3E%3Cpath d='M4 10V4h6M28 10V4h-6M4 22v6h6M28 22v6h-6' stroke='%23F3EBD9' stroke-width='2.5' fill='none'/%3E%3C/svg%3E" />
 
@@ -1102,6 +1106,52 @@ video.broken {
   .contact-social { flex-direction: column; gap: 0.7rem; align-items: center; }
 }
 
+
+/* ---------- customer UX additions (preserve exact palette/type) ---------- */
+.service-info {
+  display: flex; flex-direction: column; flex: 1; gap: 0.25rem;
+}
+.service-desc {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.04em;
+  color: var(--ink-soft); text-transform: none;
+}
+.work-filters {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem 1.4rem;
+  margin-top: 1.4rem;
+}
+.work-filter-btn {
+  background: none; border: none; padding: 0 0 0.2rem;
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+  color: var(--ink-soft); cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+.work-filter-btn:hover,
+.work-filter-btn.active {
+  color: var(--ink); border-bottom-color: var(--ink);
+}
+.credits-strip {
+  max-width: 1200px; margin: 3rem auto 0; padding: 1.4rem 2rem 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink-soft);
+}
+.credits-strip span {
+  display: inline-block; margin: 0 0.5rem;
+}
+.back-top {
+  display: inline-block; margin-top: 1.8rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em;
+  color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 0.2rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.back-top:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 760px) {
+  .site-nav { gap: 0.7rem; flex-wrap: wrap; justify-content: flex-end; }
+  .site-nav a { font-size: 0.58rem; }
+  .credits-strip { padding: 1.2rem 1.2rem 0; font-size: 0.6rem; }
+}
+
 /* ---------- booking / contact modal ---------- */
 .contact-modal {
   position: fixed; inset: 0; z-index: 420;
@@ -1174,7 +1224,7 @@ video.broken {
     <section class="hero" id="hero">
       <!-- Background video layer -->
       <div class="hero-video" aria-hidden="true">
-        <video class="bg-video" autoplay muted loop playsinline poster="./assets/images/hero-poster.jpg">
+        <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="./assets/images/hero-poster.jpg">
           <source src="./assets/videos/intro.mp4" type="video/mp4" />
         </video>
       </div>
@@ -1205,11 +1255,7 @@ video.broken {
 
     <!-- ================= CRAFT BAND — archival white, massive cherry words ================= -->
     <section class="craft" id="craft" aria-label="What I do">
-      <div class="craft-video" aria-hidden="true">
-        <video class="bg-video" autoplay muted loop playsinline poster="./assets/images/craft-poster.jpg">
-          <source src="./assets/videos/craft.mp4" type="video/mp4" />
-        </video>
-      </div>
+      <!-- craft.mp4 removed to avoid downloading invisible video -->
       <div class="craft-scrim" aria-hidden="true"></div>
 
       <p class="mono-cap mask-line" style="position:relative; z-index:2; text-align:center; padding-top:4.5rem; margin:0; color:var(--ink-soft);"><span>[ hover or tap each discipline below to preview photos ]</span></p>
@@ -1347,29 +1393,48 @@ video.broken {
       <ul class="services-list" id="servicesList">
         <li class="service-row mask-line" data-service="portraits">
           <span class="service-num" style="--d:.1s">01</span>
-          <span class="service-name" style="--d:.2s">PORTRAITS &amp; TRAVEL SHOOTS</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">PORTRAITS &amp; TRAVEL SHOOTS</span>
+            <span class="service-desc">individual, editorial &amp; outdoor portraits · natural &amp; cinematic lighting · color-graded stills</span>
+          </span>
           <button class="service-inquire" data-service="portraits" style="--d:.3s" aria-label="Inquire about portraits & travel shoots">[ inquire ▸ ]</button>
         </li>
         <li class="service-row mask-line" data-service="cinematography">
           <span class="service-num" style="--d:.1s">02</span>
-          <span class="service-name" style="--d:.2s">CINEMATOGRAPHY &amp; REELS</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">CINEMATOGRAPHY &amp; REELS</span>
+            <span class="service-desc">short films, visual essays &amp; vertical cuts · camera direction, pacing &amp; davinci resolve grading</span>
+          </span>
           <button class="service-inquire" data-service="cinematography" style="--d:.3s" aria-label="Inquire about cinematography & reels">[ inquire ▸ ]</button>
         </li>
         <li class="service-row mask-line" data-service="events">
           <span class="service-num" style="--d:.1s">03</span>
-          <span class="service-name" style="--d:.2s">EVENT MANAGEMENT &amp; COVERAGE</span>
-          <button class="service-inquire" data-service="events" style="--d:.3s" aria-label="Inquire about event management & coverage">[ inquire ▸ ]</button>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">EVENT FILMING &amp; COVERAGE</span>
+            <span class="service-desc">live stage, cultural &amp; campus productions · documentary stills, recap reels &amp; aftermovies</span>
+          </span>
+          <button class="service-inquire" data-service="events" style="--d:.3s" aria-label="Inquire about event filming & coverage">[ inquire ▸ ]</button>
         </li>
         <li class="service-row mask-line" data-service="album-shoots">
           <span class="service-num" style="--d:.1s">04</span>
-          <span class="service-name" style="--d:.2s">ALBUM COVER SHOOTS &amp; VISUAL DIRECTION</span>
+          <span class="service-info" style="--d:.2s">
+            <span class="service-name">ALBUM COVER SHOOTS &amp; VISUAL DIRECTION</span>
+            <span class="service-desc">concept framing, moodboards &amp; cover artwork · built for musicians, creators &amp; releases</span>
+          </span>
           <button class="service-inquire" data-service="album-shoots" style="--d:.3s" aria-label="Inquire about album cover shoots & visual direction">[ inquire ▸ ]</button>
         </li>
       </ul>
+      <div class="credits-strip mono-cap mask-line">
+        <span style="opacity:0.65;">[ selected collaborations ]</span>
+        <span>abhivyakti theatre society</span>·
+        <span>ucer communication cell</span>·
+        <span>perspective lucknow</span>·
+        <span>aws student builder group</span>
+      </div>
       <div class="event-reel" id="event-management" style="max-width:1200px; margin:3.5rem auto 0; padding:0 2rem;">
-        <p class="services-label mono-cap mask-line" style="margin-bottom:1rem;"><span>[ event management &amp; coverage · live loop ]</span></p>
+        <p class="services-label mono-cap mask-line" style="margin-bottom:1rem;"><span>[ event filming &amp; coverage · live loop ]</span></p>
         <div class="frm-box ar-169" style="aspect-ratio:16/9;">
-          <video autoplay loop muted playsinline src="./assets/videos/event-loop.mp4" style="width:100%; height:100%; display:block; object-fit:cover;"></video>
+          <video autoplay loop muted playsinline preload="metadata" src="./assets/videos/event-loop.mp4" style="width:100%; height:100%; display:block; object-fit:cover;"></video>
         </div>
       </div>
     </section>
@@ -1379,6 +1444,13 @@ video.broken {
       <div class="work-head">
         <p class="work-label mono-cap mask-line"><span>selected work</span></p>
         <h2 class="work-title mask-line"><span style="--d:.1s">FRAMES</span></h2>
+        <div class="work-filters" role="tablist" aria-label="Filter frames by category">
+          <button class="work-filter-btn active" data-filter="all" role="tab" aria-selected="true">[ all ]</button>
+          <button class="work-filter-btn" data-filter="portrait" role="tab" aria-selected="false">[ portraits ]</button>
+          <button class="work-filter-btn" data-filter="street" role="tab" aria-selected="false">[ street ]</button>
+          <button class="work-filter-btn" data-filter="travel" role="tab" aria-selected="false">[ travel ]</button>
+          <button class="work-filter-btn" data-filter="astro" role="tab" aria-selected="false">[ astro ]</button>
+        </div>
       </div>
 
       <div class="work-grid" id="grid">
@@ -1389,7 +1461,7 @@ video.broken {
     <!-- ================= BEFORE/AFTER GRADE SLIDER ================= -->
     <section class="grade" id="grade" aria-label="Colour grading">
       <div class="grade-video" aria-hidden="true">
-        <video class="bg-video" autoplay muted loop playsinline poster="./assets/images/grade-poster.jpg">
+        <video class="bg-video" autoplay muted loop playsinline preload="metadata" poster="./assets/images/grade-poster.jpg">
           <source src="./assets/videos/grade.mp4" type="video/mp4" />
         </video>
       </div>
@@ -1442,6 +1514,7 @@ video.broken {
           </div>
         </div>
         <p class="contact-copy mono-cap">© <span id="year">2026</span> nishant pratap singh · commissions open worldwide · cinema &amp; visual storytelling</p>
+        <a class="back-top" href="#top">[ ↑ back to top ]</a>
       </div>
     </footer>
 
@@ -1496,118 +1569,118 @@ const CONTACT_EMAIL = "nishantpratap7080@gmail.com";
    ------------------------------------------------------------ */
 const PROJECTS = [
   /* Row 1: 3 photos */
-  { title: "the gaze", kind: "third", ar: "43",
+  { title: "the gaze", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/the-gaze.jpg",
     cap: "[scene 01 — the gaze]", year: "2026" },
 
-  { title: "star trails", kind: "third", ar: "43",
+  { title: "star trails", cat: "astro", kind: "third", ar: "43",
     img: "./assets/images/star-trails.jpg",
     cap: "[star trails — night sky]", year: "2026" },
 
-  { title: "warm silhouette", kind: "third", ar: "43",
+  { title: "warm silhouette", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/warm-silhouette.jpg",
     cap: "[golden hour silhouette]", year: "2026" },
 
   /* Row 2: 2 photos */
-  { title: "cover 01", kind: "half", ar: "169",
+  { title: "cover 01", cat: "portrait", kind: "half", ar: "169",
     img: "./assets/images/cover-01.jpg",
     cap: "[visual direction — portrait]", year: "2026" },
 
-  { title: "echoes in grey", kind: "half", ar: "169",
+  { title: "echoes in grey", cat: "street", kind: "half", ar: "169",
     img: "./assets/images/street-01.jpg",
     cap: "[where the light bends back]", year: "2026" },
 
   /* Row 3: 3 photos */
-  { title: "street 02", kind: "third", ar: "43",
+  { title: "street 02", cat: "street", kind: "third", ar: "43",
     img: "./assets/images/street-02.jpg",
     cap: "[street documentary — sepia]", year: "2026" },
 
-  { title: "goalpost noir", kind: "third", ar: "43",
+  { title: "goalpost noir", cat: "street", kind: "third", ar: "43",
     img: "./assets/images/goalpost-noir.jpg",
     cap: "[high-contrast silhouette]", year: "2026" },
 
-  { title: "motion blur", kind: "third", ar: "43",
+  { title: "motion blur", cat: "street", kind: "third", ar: "43",
     img: "./assets/images/motion-blur.jpg",
     cap: "[sepia motion — wet road]", year: "2026" },
 
   /* Row 4: 2 photos */
-  { title: "last light", kind: "half", ar: "169",
+  { title: "last light", cat: "travel", kind: "half", ar: "169",
     img: "./assets/images/travel-01.jpg",
     cap: "[holding on to the amber hour]", year: "2026" },
 
-  { title: "between takes", kind: "half", ar: "169",
+  { title: "between takes", cat: "portrait", kind: "half", ar: "169",
     img: "./assets/images/portrait-01.jpg",
     cap: "[stillness behind the lens]", year: "2026" },
 
   /* Row 5: 3 photos */
-  { title: "soft altitude", kind: "third", ar: "43",
+  { title: "soft altitude", cat: "travel", kind: "third", ar: "43",
     img: "./assets/images/mountain-rabbits.jpg",
     cap: "[gentle stillness in the hills]", year: "2026" },
 
-  { title: "perched in silence", kind: "third", ar: "43",
+  { title: "perched in silence", cat: "travel", kind: "third", ar: "43",
     img: "./assets/images/pigeon-hat.jpg",
     cap: "[unspoken company — the hills]", year: "2026" },
 
-  { title: "prayer flags shop", kind: "third", ar: "43",
+  { title: "prayer flags shop", cat: "travel", kind: "third", ar: "43",
     img: "./assets/images/prayer-flags-shop.jpg",
     cap: "[market — prayers & colour]", year: "2026" },
 
   /* Row 6: 1 big feature frame (full width) */
-  { title: "mountain flags", kind: "strip", ar: "239",
+  { title: "mountain flags", cat: "travel", kind: "strip", ar: "239",
     img: "./assets/images/mountain-flags.jpg",
     cap: "[silence across the ridge]", year: "2026" },
 
   /* Row 7: 3 photos */
-  { title: "goalpost study", kind: "third", ar: "43",
+  { title: "goalpost study", cat: "street", kind: "third", ar: "43",
     img: "./assets/images/goalpost-silhouette.jpg",
     cap: "[monochrome — stillness]", year: "2025" },
 
-  { title: "crescent & clouds", kind: "third", ar: "43",
+  { title: "crescent & clouds", cat: "astro", kind: "third", ar: "43",
     img: "./assets/images/crescent-clouds.jpg",
     cap: "[night sky — crescent moon]", year: "2025" },
 
   /* Row 8: 2 photos */
-  { title: "fog paths", kind: "half", ar: "169",
+  { title: "fog paths", cat: "street", kind: "half", ar: "169",
     img: "./assets/images/fog-paths.jpg",
     cap: "[i walk the paths we used to take]", year: "2026" },
 
-  { title: "birds on a wire", kind: "half", ar: "169",
+  { title: "birds on a wire", cat: "street", kind: "half", ar: "169",
     img: "./assets/images/birds-wire.jpg",
     cap: "[minimalist wire study]", year: "2026" },
 
   /* Row 9: 3 photos */
-  { title: "held between two", kind: "third", ar: "43",
+  { title: "held between two", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/jammu-01.jpg",
     cap: "[a quiet offering — flower in hand]", year: "2026" },
 
-  { title: "starry trails", kind: "third", ar: "43",
+  { title: "starry trails", cat: "astro", kind: "third", ar: "43",
     img: "./assets/images/tale-told-twice.jpg",
     cap: "[starry trails — night sky]", year: "2026" },
 
   /* Row 10: 2 photos */
-  { title: "river birds", kind: "half", ar: "169",
+  { title: "river birds", cat: "travel", kind: "half", ar: "169",
     img: "./assets/images/river-birds.jpg",
     cap: "[riverbank — quiet flight]", year: "2026" },
 
-  { title: "river cycle", kind: "half", ar: "169",
+  { title: "river cycle", cat: "travel", kind: "half", ar: "169",
     img: "./assets/images/river-cycle.jpg",
     cap: "[riverbank — evening commute]", year: "2026" },
 
   /* Row 11: 3 photos */
-  { title: "journal hand", kind: "third", ar: "43",
+  { title: "journal hand", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/journal-hand.jpg",
     cap: "[notes between frames]", year: "2026" },
 
-  { title: "warm table", kind: "third", ar: "43",
+  { title: "warm table", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/warm-table.jpg",
     cap: "[ambient light study]", year: "2026" },
 
-  { title: "feeling portrait", kind: "third", ar: "43",
+  { title: "feeling portrait", cat: "portrait", kind: "third", ar: "43",
     img: "./assets/images/feeling-portrait.jpg",
     cap: "[photography is a way of feeling]", year: "2026" },
 
   /* Row 12: 1 closing big frame (full width) */
-  { title: "portrait", kind: "strip", ar: "239",
+  { title: "portrait", cat: "portrait", kind: "strip", ar: "239",
     img: "./assets/images/portrait.jpg",
     cap: "[portrait]", year: "2026" },
 ];
@@ -1640,7 +1713,7 @@ const TECH = [
 const SERVICE_MAP = {
   portraits: "portraits — travel shoots",
   cinematography: "cinematography & reels",
-  events: "event management & coverage",
+  events: "event filming & coverage",
   "album-shoots": "album cover shoots & visual direction"
 };
 
@@ -1670,8 +1743,7 @@ const maskObserver = new IntersectionObserver((entries) => {
   entries.forEach(en => {
     if (en.isIntersecting) {
       en.target.classList.add("in-view");
-    } else {
-      en.target.classList.remove("in-view");
+      maskObserver.unobserve(en.target);
     }
   });
 }, { threshold: 0.12 });
@@ -1690,9 +1762,8 @@ const frmObserver = new IntersectionObserver((entries) => {
       batch.forEach((be, i) => {
         be.target.style.setProperty("--d", (i * 0.09) + "s");
         be.target.classList.add("in-view");
+        frmObserver.unobserve(be.target);
       });
-    } else {
-      en.target.classList.remove("in-view");
     }
   });
 }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
@@ -1774,7 +1845,7 @@ function frmBoxHTML(p, idx) {
          <div class="frm-veil"><span class="mono-cap">[ ${p.cap.replace(/[\[\]]/g, "")} · ${p.year} ]</span></div>
        </div>`;
   return `
-    <figure class="frm ${SPAN[p.kind]}" data-kind="${p.kind}" tabindex="0" role="button"
+    <figure class="frm ${SPAN[p.kind]}" data-kind="${p.kind}" data-cat="${p.cat || 'all'}" tabindex="0" role="button"
             aria-label="${p.title}, ${p.year}">
       ${imgs}
       <figcaption class="frm-sub"><b>[${String(idx + 1).padStart(2, "0")}]</b> ${p.cap}</figcaption>
@@ -1785,11 +1856,30 @@ grid.innerHTML = PROJECTS.map(frmBoxHTML).join("");
 
 /* ---------- render: tech strip (clean typographic, no photo placeholders) ---------- */
 $("#techStrip").innerHTML = TECH.map(t => `
-  <div class="tech-build">
+  <a class="tech-build" href="${t.live}" target="_blank" rel="noopener" aria-label="View ${t.name}">
     <span class="tech-num">${t.num}</span>
-    <span class="tech-name" style="display:block; margin-top:1.2rem; font-size:0.95rem;">${t.name}</span>
+    <span class="tech-name" style="display:block; margin-top:1.2rem; font-size:0.95rem;">${t.name} ↗</span>
     <span class="tech-tags" style="margin-top:0.5rem;">[${t.tags}]</span>
-  </div>`).join("");
+  </a>`).join("");
+
+
+/* ---------- category filter tabs above FRAMES ---------- */
+$$(".work-filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    $$(".work-filter-btn").forEach(b => {
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+    });
+    $$(".frm", grid).forEach(card => {
+      const show = f === "all" || card.dataset.cat === f;
+      card.classList.toggle("hidden", !show);
+      if (show) card.classList.add("in-view");
+    });
+    initParallax();
+    updateParallax();
+  });
+});
 
 /* ---------- craft band hover preview ---------- */
 const craftPreview = $("#craftPreview");
@@ -1878,9 +1968,9 @@ function renderLightbox(sub = 0) {
     <h3>${p.title}</h3>
     <p class="lb-notes">${p.cap.replace(/[\[\]]/g, "")} · ${p.year}</p>
     <dl class="lb-rows">
-      <div><dt>format</dt><dd>${p.kind === "trip" ? "triptych" : p.ar.replace("169", "16:9").replace("916", "9:16").replace("32", "3:2").replace("239", "2.39:1")}</dd></div>
-      <div><dt>camera</dt><dd>sony zv-e10</dd></div>
-      <div><dt>grade</dt><dd>davinci resolve · s-log3</dd></div>
+      <div><dt>format</dt><dd>${p.kind === "trip" ? "triptych" : p.ar.replace("169", "16:9").replace("916", "9:16").replace("43", "4:3").replace("32", "3:2").replace("239", "2.39:1")}</dd></div>
+      ${p.camera ? `<div><dt>camera</dt><dd>${p.camera}</dd></div>` : ""}
+      ${p.grade ? `<div><dt>grade</dt><dd>${p.grade}</dd></div>` : ""}
     </dl>`;
   if (p.video && p.kind !== "trip") {
     lbFrame.innerHTML = `<iframe src="${p.video}" allow="autoplay; fullscreen" allowfullscreen title="${p.title}"></iframe>`;
@@ -1913,9 +2003,17 @@ addEventListener("keydown", e => {
 });
 lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
 
-/* ---------- reel button → lightbox with video ---------- */
+/* ---------- reel button → video modal ---------- */
 $("#reelBtn").addEventListener("click", () => {
-  openLightbox(0, 0);
+  const url = $("#reelBtn").dataset.video;
+  if (url) {
+    const iframe = clipModal.querySelector("iframe");
+    iframe.dataset.orig = iframe.dataset.orig || iframe.src;
+    iframe.src = url;
+    clipModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
 });
 
 /* ---------- book a shoot button ---------- */
@@ -1924,9 +2022,11 @@ $("#bookBtn").addEventListener("click", () => openContactModal("book a shoot"));
 /* ---------- shukla modal ---------- */
 const clipModal = $("#clipModal");
 const modalClose = $("#modalClose");
-const watchClipBtn = $("#watchClipBtn");
-if (watchClipBtn) {
-  watchClipBtn.addEventListener("click", () => {
+const listenBtn = $("#listenBtn");
+if (listenBtn) {
+  listenBtn.addEventListener("click", () => {
+    const iframe = clipModal.querySelector("iframe");
+    if (iframe.dataset.orig) iframe.src = iframe.dataset.orig;
     clipModal.hidden = false;
     document.body.style.overflow = "hidden";
     modalClose.focus();
