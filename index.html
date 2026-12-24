@@ -604,10 +604,12 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  flex-shrink: 0;
   background: #000;
   border: 1px solid var(--line);
   margin: 0 0 1.8rem;
   border-radius: 2px;
+  overflow: hidden;
 }
 .poem-film-wrap iframe,
 .poem-film-wrap video {
@@ -1446,9 +1448,7 @@ video.broken {
 
 /* ---------- top & bottom soft cream flare overlays over YouTube letterbox bars ---------- */
 .work-featured-reel .frm-box::before,
-.work-featured-reel .frm-box::after,
-.poem-film-wrap::before,
-.poem-film-wrap::after {
+.work-featured-reel .frm-box::after {
   content: "";
   position: absolute;
   left: 0;
@@ -1458,8 +1458,7 @@ video.broken {
   pointer-events: none; /* keeps YouTube controls fully clickable */
 }
 
-.work-featured-reel .frm-box::before,
-.poem-film-wrap::before {
+.work-featured-reel .frm-box::before {
   top: 0;
   background: linear-gradient(
     to bottom,
@@ -1469,8 +1468,7 @@ video.broken {
   );
 }
 
-.work-featured-reel .frm-box::after,
-.poem-film-wrap::after {
+.work-featured-reel .frm-box::after {
   bottom: 0;
   background: linear-gradient(
     to top,
