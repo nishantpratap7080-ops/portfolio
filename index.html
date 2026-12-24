@@ -16,7 +16,7 @@
   <!-- Fonts: Oswald (display) · Cormorant Garamond (narrative) · IBM Plex Mono (specs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
   <style>
 /* ============================================================
@@ -469,6 +469,153 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
   transition: color 0.25s, border-color 0.25s, background 0.25s;
 }
 .modal-close:hover { color: var(--cream); border-color: var(--cream); background: rgba(243,235,217,0.1); }
+
+
+/* ---------- right-side poem slide-over drawer ---------- */
+.poem-backdrop {
+  position: fixed; inset: 0; z-index: 410;
+  background: rgba(24, 5, 9, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.poem-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.poem-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 420;
+  width: min(520px, 94vw);
+  background: var(--cream);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  padding: 4.2rem 2.6rem 3rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease);
+  display: flex; flex-direction: column; justify-content: flex-start;
+  box-shadow: -20px 0 60px rgba(24, 5, 9, 0.25);
+}
+.poem-drawer.open { transform: translateX(0); }
+
+.poem-drawer-close {
+  position: absolute; top: 1.4rem; right: 1.5rem;
+  background: none; border: 1px solid var(--line);
+  color: var(--ink); font-family: var(--mono); font-size: 0.9rem;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+.poem-drawer-close:hover {
+  background: var(--ink); color: var(--cream);
+  transform: rotate(90deg);
+}
+
+.poem-drawer-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin: 0 0 1.4rem;
+}
+.poem-drawer-label {
+  color: var(--ink-soft);
+  margin: 0;
+}
+.poem-lang-toggle {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 1px solid var(--line);
+  padding: 0.2rem;
+  border-radius: 2px;
+}
+.poem-lang-btn {
+  background: none; border: none;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.poem-lang-btn.active {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.poem-drawer-title-wrap {
+  margin: 0 0 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+.poem-drawer-title-hi {
+  font-family: "Rozha One", "Tiro Devanagari Hindi", serif;
+  font-size: clamp(1.9rem, 4.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-title-en {
+  font-family: var(--disp);
+  font-size: clamp(1.7rem, 3.6vw, 2.2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-subtitle {
+  font-family: var(--narr);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  margin: 0.4rem 0 0;
+}
+
+.poem-drawer-body {
+  font-family: "Tiro Devanagari Hindi", var(--narr), serif;
+  font-size: clamp(1.06rem, 1.6vw, 1.18rem);
+  line-height: 1.95;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+.poem-drawer-body.en {
+  font-family: var(--narr), serif;
+  font-size: clamp(1.08rem, 1.65vw, 1.22rem);
+  line-height: 1.8;
+  font-style: italic;
+  font-weight: 400;
+}
+.poem-stanza {
+  margin: 0 0 1.25rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition-delay: var(--sd, 0s);
+}
+.poem-stanza:last-child { margin-bottom: 0; }
+.poem-drawer.open .poem-panel.active .poem-stanza {
+  opacity: 1;
+  transform: translateY(0);
+}
+.poem-panel { display: none; }
+.poem-panel.active { display: block; }
+
+.poem-drawer-author {
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease) 0.42s, transform 0.6s var(--ease) 0.42s;
+}
+.poem-drawer.open .poem-drawer-author {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .poem-drawer { padding: 3.8rem 1.4rem 2.4rem; }
+}
 
 /* ---------- full-bleed background video layer (shared) ---------- */
 .bg-video {
@@ -1295,29 +1442,25 @@ video.broken {
       </div>
     </section>
 
-    <!-- ================= VINOD KUMAR SHUKLA QUOTE INTERLUDE ================= -->
-    <section class="shukla" id="shukla" aria-label="Vinod Kumar Shukla quote">
+    <!-- ================= QUOTE INTERLUDE ================= -->
+    <section class="shukla" id="shukla" aria-label="Quote on photography">
       <blockquote class="shukla-quote mask-line">
         <span style="--d:.1s">"Shayad main keh nahi pata hoon apni baat ko, yahi kaaran hoga ki mujhe tasveer lena pasand hai... taaki bina kahe hi kuch keh sakoon."</span>
       </blockquote>
       <p class="shukla-subtitle mask-line">
         <span style="--d:.3s">"Perhaps I cannot always put my thoughts into words—maybe that is why I love taking photographs, so I can say something without speaking."</span>
       </p>
-      <p class="shukla-attribution mask-line">
-        <span style="--d:.4s">— Vinod Kumar Shukla</span>
-      </p>
       <div class="shukla-actions mask-line">
-        <button class="shukla-btn" id="listenBtn" style="--d:.4s" aria-label="Listen to reading">
-          <span class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
-          <span>listen</span>
+        <button class="shukla-btn" id="poemBtn" style="--d:.4s" aria-label="Open poem Jo Mere Ghar Kabhi Nahi Aayenge">
+          <span>[ jo mere ghar kabhi nahi aayenge ▸ ]</span>
         </button>
       </div>
 
-      <!-- Modal for the clip -->
+      <!-- Shared video modal (used by hero reel button) -->
       <div class="modal" id="clipModal" role="dialog" aria-modal="true" aria-label="Video clip" hidden>
         <button class="modal-close" id="modalClose" aria-label="Close (Esc)">✕</button>
         <div class="modal-content">
-          <iframe src="https://www.youtube.com/embed/fnj4i8qG8bc" allow="autoplay; fullscreen" allowfullscreen title="Vinod Kumar Shukla reading"></iframe>
+          <iframe src="" allow="autoplay; fullscreen" allowfullscreen title="Showreel video"></iframe>
         </div>
       </div>
     </section>
@@ -1547,6 +1690,61 @@ video.broken {
       </div>
     </div>
   </div>
+
+
+  <!-- ================= RIGHT-SIDE POEM DRAWER ================= -->
+  <div class="poem-backdrop" id="poemBackdrop" aria-hidden="true"></div>
+  <aside class="poem-drawer" id="poemDrawer" role="dialog" aria-modal="true" aria-label="Jo Mere Ghar Kabhi Nahi Aayenge — lines by Vinod Kumar Shukla" aria-hidden="true">
+    <button class="poem-drawer-close" id="poemClose" aria-label="Close (Esc)">✕</button>
+
+    <div class="poem-drawer-top">
+      <p class="poem-drawer-label mono-cap">[ कविता · poem ]</p>
+      <div class="poem-lang-toggle" role="tablist" aria-label="Select poem language">
+        <button class="poem-lang-btn active" data-lang="hi" role="tab" aria-selected="true">हिंदी</button>
+        <button class="poem-lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
+      </div>
+    </div>
+
+    <!-- HINDI PANEL -->
+    <div class="poem-panel active" id="poemHi" role="tabpanel">
+      <div class="poem-drawer-title-wrap">
+        <h3 class="poem-drawer-title-hi">जो मेरे घर कभी नहीं आएँगे</h3>
+        <p class="poem-drawer-subtitle">Jo Mere Ghar Kabhi Nahi Aayenge</p>
+      </div>
+      <div class="poem-drawer-body">
+        <p class="poem-stanza" style="--sd:.08s">जो मेरे घर कभी नहीं आएँगे<br>मैं उनसे मिलने</p>
+        <p class="poem-stanza" style="--sd:.14s">उनके पास चला जाऊँगा।<br>एक उफनती नदी कभी नहीं आएगी मेरे घर</p>
+        <p class="poem-stanza" style="--sd:.20s">नदी जैसे लोगों से मिलने<br>नदी किनारे जाऊँगा</p>
+        <p class="poem-stanza" style="--sd:.26s">कुछ तैरूँगा और डूब जाऊँगा<br>पहाड़, टीले, चट्टानें, तालाब</p>
+        <p class="poem-stanza" style="--sd:.32s">असंख्य पेड़ खेत<br>कभी नहीं आएँगे मेरे घर</p>
+        <p class="poem-stanza" style="--sd:.38s">खेत-खलिहानों जैसे लोगों से मिलने<br>गाँव-गाँव, जंगल-गलियाँ जाऊँगा।</p>
+        <p class="poem-stanza" style="--sd:.44s">जो लगातार काम में लगे हैं<br>मैं फ़ुरसत से नहीं</p>
+        <p class="poem-stanza" style="--sd:.50s">उनसे एक ज़रूरी काम की तरह<br>मिलता रहूँगा—</p>
+        <p class="poem-stanza" style="--sd:.56s">इसे मैं अकेली आख़िरी इच्छा की तरह<br>सबसे पहली इच्छा रखना चाहूँगा।</p>
+      </div>
+    </div>
+
+    <!-- ENGLISH PANEL -->
+    <div class="poem-panel" id="poemEn" role="tabpanel">
+      <div class="poem-drawer-title-wrap">
+        <h3 class="poem-drawer-title-en">Those Who Will Never Come to My Home</h3>
+        <p class="poem-drawer-subtitle">जो मेरे घर कभी नहीं आएँगे</p>
+      </div>
+      <div class="poem-drawer-body en">
+        <p class="poem-stanza" style="--sd:.08s">Those who will never come to my home,<br>to meet them</p>
+        <p class="poem-stanza" style="--sd:.14s">I will go to where they are.<br>A swelling river will never come to my home</p>
+        <p class="poem-stanza" style="--sd:.20s">To meet people like the river,<br>I will go to the riverbank</p>
+        <p class="poem-stanza" style="--sd:.26s">I will swim a little, and sink.<br>Mountains, mounds, rocks, ponds</p>
+        <p class="poem-stanza" style="--sd:.32s">Countless trees, fields—<br>will never come to my home</p>
+        <p class="poem-stanza" style="--sd:.38s">To meet people like fields and barns,<br>I will go from village to village, through forests and lanes.</p>
+        <p class="poem-stanza" style="--sd:.44s">Those who are constantly at work—<br>not in my leisure,</p>
+        <p class="poem-stanza" style="--sd:.50s">but like an urgent task,<br>I will keep meeting them—</p>
+        <p class="poem-stanza" style="--sd:.56s">Like a single last wish,<br>I would want to keep this as my very first wish.</p>
+      </div>
+    </div>
+
+    <p class="poem-drawer-author">lines by Vinod Kumar Shukla</p>
+  </aside>
 
   <script>
 /* ============================================================
@@ -2022,16 +2220,57 @@ $("#bookBtn").addEventListener("click", () => openContactModal("book a shoot"));
 /* ---------- shukla modal ---------- */
 const clipModal = $("#clipModal");
 const modalClose = $("#modalClose");
-const listenBtn = $("#listenBtn");
-if (listenBtn) {
-  listenBtn.addEventListener("click", () => {
-    const iframe = clipModal.querySelector("iframe");
-    if (iframe.dataset.orig) iframe.src = iframe.dataset.orig;
-    clipModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    modalClose.focus();
-  });
+/* ---------- right-side poem drawer ---------- */
+const poemBtn = $("#poemBtn");
+const poemDrawer = $("#poemDrawer");
+const poemBackdrop = $("#poemBackdrop");
+const poemClose = $("#poemClose");
+
+function openPoemDrawer() {
+  poemDrawer.classList.add("open");
+  poemBackdrop.classList.add("open");
+  poemDrawer.setAttribute("aria-hidden", "false");
+  poemBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  poemClose.focus();
 }
+function closePoemDrawer() {
+  poemDrawer.classList.remove("open");
+  poemBackdrop.classList.remove("open");
+  poemDrawer.setAttribute("aria-hidden", "true");
+  poemBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (poemBtn) poemBtn.focus();
+}
+$$(".poem-lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const lang = btn.dataset.lang;
+    $$(".poem-lang-btn").forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    const hiPanel = $("#poemHi");
+    const enPanel = $("#poemEn");
+    if (lang === "hi") {
+      enPanel.classList.remove("active");
+      hiPanel.classList.add("active");
+    } else {
+      hiPanel.classList.remove("active");
+      enPanel.classList.add("active");
+    }
+    poemDrawer.scrollTop = 0;
+  });
+});
+
+if (poemBtn) poemBtn.addEventListener("click", openPoemDrawer);
+if (poemClose) poemClose.addEventListener("click", closePoemDrawer);
+if (poemBackdrop) poemBackdrop.addEventListener("click", closePoemDrawer);
+addEventListener("keydown", e => {
+  if (poemDrawer && poemDrawer.classList.contains("open") && e.key === "Escape") {
+    closePoemDrawer();
+  }
+});
 modalClose.addEventListener("click", () => {
   clipModal.hidden = true;
   document.body.style.overflow = "";
