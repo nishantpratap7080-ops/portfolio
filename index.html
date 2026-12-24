@@ -455,11 +455,20 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
 .modal[hidden] { display: none; }
 .modal-content {
   position: relative;
-  width: 100%; max-width: 900px;
-  aspect-ratio: 16 / 9;
-  background: var(--cherry);
+  width: 100%; max-width: 1000px;
+  aspect-ratio: 2.39 / 1;
+  background: #000;
+  overflow: hidden;
 }
-.modal-content iframe { width: 100%; height: 100%; border: 0; }
+.modal-content iframe {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 135%;
+  transform: translateY(-50%);
+  border: 0;
+}
 .modal-close {
   position: absolute; top: 1.5rem; right: 1.5rem; z-index: 5;
   background: none; border: 1px solid var(--cream-soft);
@@ -596,6 +605,35 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
 .poem-panel { display: none; }
 .poem-panel.active { display: block; }
 
+.poem-film-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.39 / 1;
+  background: #000;
+  border: 1px solid var(--line);
+  margin: 0 0 1.8rem;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.poem-film-wrap iframe,
+.poem-film-wrap video {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 135%;
+  transform: translateY(-50%);
+  border: 0;
+  display: block;
+}
+.poem-film-caption {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: -1.3rem 0 1.6rem;
+}
+
 .poem-drawer-author {
   margin-top: 2.2rem;
   padding-top: 1.2rem;
@@ -608,7 +646,32 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
   transform: translateY(8px);
   transition: opacity 0.6s var(--ease) 0.42s, transform 0.6s var(--ease) 0.42s;
 }
-.poem-drawer.open .poem-drawer-author {
+.poem-drawer.open .poem-film-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.39 / 1;
+  background: var(--cherry);
+  border: 1px solid var(--line);
+  margin: 0 0 1.8rem;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.poem-film-wrap iframe,
+.poem-film-wrap video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.poem-film-caption {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: -1.3rem 0 1.6rem;
+}
+
+.poem-drawer-author {
   opacity: 1;
   transform: translateY(0);
 }
@@ -769,6 +832,48 @@ h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); letter-spacing: -0.015em; }
 .work-title {
   font-size: clamp(2.8rem, 7vw, 6.5rem);
   color: var(--ink);
+}
+
+.work-featured-reel {
+  max-width: 1500px;
+  margin: 0 auto 3.5rem;
+  padding: 0 2rem;
+}
+.work-featured-reel .frm-box {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.work-featured-reel iframe {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 135%;
+  transform: translateY(-50%);
+  border: 0;
+  display: block;
+}
+.work-featured-cap {
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (max-width: 1080px) {
+  .work-featured-reel { padding: 0 1.5rem; }
+}
+@media (max-width: 760px) {
+  .work-featured-reel { padding: 0 1.2rem; margin-bottom: 2.5rem; }
 }
 
 .work-grid {
@@ -1386,7 +1491,7 @@ video.broken {
         <p class="hero-meta mask-line"><span style="--d:.4s">[ portraits · films · events · editorial &amp; album shoots ]</span></p>
         <p class="hero-meta mask-line"><span style="--d:.5s">[ available for commissions ] &nbsp;·&nbsp; [ direction · cinematography · editorial &amp; album shoots ]</span></p>
         <div class="hero-actions mask-line">
-          <button class="reel-btn" id="reelBtn" style="--d:.6s" data-video="https://www.youtube.com/embed/ScMzIvxBSi4" aria-label="View reel">
+          <button class="reel-btn" id="reelBtn" style="--d:.6s" data-video="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1" aria-label="View reel">
             <span>[ view reel ▸ ]</span>
           </button>
           <button class="reel-btn secondary" id="bookBtn" style="--d:.7s" aria-label="Book a shoot">
@@ -1596,6 +1701,22 @@ video.broken {
         </div>
       </div>
 
+      <!-- LEAD SHOWREEL / VISUAL FILM (plays first above all photos) -->
+      <div class="work-featured-reel" aria-label="Featured Visual Film">
+        <div class="frm-box ar-239">
+          <iframe
+            src="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1"
+            title="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="work-featured-cap">
+          <span><b>[00]</b> [visual film — jo mere ghar kabhi nahi aayenge]</span>
+          <span>[ showreel · play with audio ]</span>
+        </p>
+      </div>
+
       <div class="work-grid" id="grid">
         <noscript><p class="noscript-note">Enable JavaScript to develop the roll.</p></noscript>
       </div>
@@ -1705,6 +1826,19 @@ video.broken {
       </div>
     </div>
 
+    <!-- VISUAL FILM EMBED (with audio) -->
+    <div class="poem-film-wrap" aria-label="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge">
+      <iframe
+        id="poemFilmFrame"
+        src=""
+        data-src="https://www.youtube.com/embed/RfIBu9ep4cc?rel=0&modestbranding=1"
+        title="Visual Film — Jo Mere Ghar Kabhi Nahi Aayenge"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="poem-film-caption">[ visual film · play with audio ]</p>
+
     <!-- HINDI PANEL -->
     <div class="poem-panel active" id="poemHi" role="tabpanel">
       <div class="poem-drawer-title-wrap">
@@ -1724,22 +1858,22 @@ video.broken {
       </div>
     </div>
 
-    <!-- ENGLISH PANEL -->
+    <!-- ENGLISH PANEL (Hinglish / Roman transliteration) -->
     <div class="poem-panel" id="poemEn" role="tabpanel">
       <div class="poem-drawer-title-wrap">
-        <h3 class="poem-drawer-title-en">Those Who Will Never Come to My Home</h3>
+        <h3 class="poem-drawer-title-en">Jo Mere Ghar Kabhi Nahi Aayenge</h3>
         <p class="poem-drawer-subtitle">जो मेरे घर कभी नहीं आएँगे</p>
       </div>
       <div class="poem-drawer-body en">
-        <p class="poem-stanza" style="--sd:.08s">Those who will never come to my home,<br>to meet them</p>
-        <p class="poem-stanza" style="--sd:.14s">I will go to where they are.<br>A swelling river will never come to my home</p>
-        <p class="poem-stanza" style="--sd:.20s">To meet people like the river,<br>I will go to the riverbank</p>
-        <p class="poem-stanza" style="--sd:.26s">I will swim a little, and sink.<br>Mountains, mounds, rocks, ponds</p>
-        <p class="poem-stanza" style="--sd:.32s">Countless trees, fields—<br>will never come to my home</p>
-        <p class="poem-stanza" style="--sd:.38s">To meet people like fields and barns,<br>I will go from village to village, through forests and lanes.</p>
-        <p class="poem-stanza" style="--sd:.44s">Those who are constantly at work—<br>not in my leisure,</p>
-        <p class="poem-stanza" style="--sd:.50s">but like an urgent task,<br>I will keep meeting them—</p>
-        <p class="poem-stanza" style="--sd:.56s">Like a single last wish,<br>I would want to keep this as my very first wish.</p>
+        <p class="poem-stanza" style="--sd:.08s">Jo mere ghar kabhi nahi aayenge<br>main unse milne</p>
+        <p class="poem-stanza" style="--sd:.14s">unke paas chala jaunga.<br>Ek ufanati nadi kabhi nahi aayegi mere ghar</p>
+        <p class="poem-stanza" style="--sd:.20s">nadi jaise logon se milne<br>nadi kinare jaunga</p>
+        <p class="poem-stanza" style="--sd:.26s">kuch tairunga aur doob jaunga<br>pahad, teele, chattanein, talaab</p>
+        <p class="poem-stanza" style="--sd:.32s">asankhya ped khet<br>kabhi nahi aayenge mere ghar</p>
+        <p class="poem-stanza" style="--sd:.38s">khet-khalihanon jaise logon se milne<br>gaanv-gaanv, jangal-galiyan jaunga.</p>
+        <p class="poem-stanza" style="--sd:.44s">Jo lagataar kaam mein lage hain<br>main fursat se nahi</p>
+        <p class="poem-stanza" style="--sd:.50s">unse ek zaroori kaam ki tarah<br>milta rahunga—</p>
+        <p class="poem-stanza" style="--sd:.56s">ise main akeli aakhiri iccha ki tarah<br>sabse pehli iccha rakhna chahunga.</p>
       </div>
     </div>
 
@@ -2226,7 +2360,11 @@ const poemDrawer = $("#poemDrawer");
 const poemBackdrop = $("#poemBackdrop");
 const poemClose = $("#poemClose");
 
+const poemFilmFrame = $("#poemFilmFrame");
 function openPoemDrawer() {
+  if (poemFilmFrame && !poemFilmFrame.getAttribute("src")) {
+    poemFilmFrame.setAttribute("src", poemFilmFrame.dataset.src);
+  }
   poemDrawer.classList.add("open");
   poemBackdrop.classList.add("open");
   poemDrawer.setAttribute("aria-hidden", "false");
@@ -2235,6 +2373,9 @@ function openPoemDrawer() {
   poemClose.focus();
 }
 function closePoemDrawer() {
+  if (poemFilmFrame) {
+    poemFilmFrame.setAttribute("src", "");
+  }
   poemDrawer.classList.remove("open");
   poemBackdrop.classList.remove("open");
   poemDrawer.setAttribute("aria-hidden", "true");
