@@ -4,12 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nishant Pratap Singh — Cinematographer & DoP</title>
-  <meta name="description" content="Nishant Pratap Singh — cinematographer, director of photography and colourist. Street, documentary, stage and astro work. Prayagraj, India." />
+  <meta name="description" content="Visual Storytelling (Available for Commissions)" />
   <meta name="theme-color" content="#2E0E13" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nishant Pratap Singh — Cinematographer & DoP" />
-  <meta property="og:description" content="Cinematographer, director of photography and colourist. Street, documentary, stage and astro work." />
-  <meta property="og:image" content="./assets/images/portrait.jpg" />
+  <meta property="og:description" content="Visual Storytelling (Available for Commissions)" />
+  <meta property="og:image" content="https://nishantportfolio.nishantpratap7080.workers.dev/assets/images/favicon.jpg" />
+  <meta property="og:url" content="https://nishantportfolio.nishantpratap7080.workers.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://nishantportfolio.nishantpratap7080.workers.dev/assets/images/favicon.jpg" />
 
   <link rel="icon" type="image/jpeg" href="./assets/images/favicon.jpg" />
   <link rel="apple-touch-icon" href="./assets/images/favicon.jpg" />
@@ -1627,6 +1630,155 @@ html, body {
   }
 }
 
+
+/* ---------- right-side resume / dossier drawer ---------- */
+.resume-backdrop {
+  position: fixed; inset: 0; z-index: 410;
+  background: rgba(24, 5, 9, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.resume-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.resume-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 420;
+  width: min(640px, 94vw);
+  background: var(--cream);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  padding: 4.2rem 2.6rem 3.5rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease);
+  display: flex; flex-direction: column;
+  box-shadow: -20px 0 60px rgba(24, 5, 9, 0.28);
+}
+.resume-drawer.open { transform: translateX(0); }
+
+.resume-drawer-close {
+  position: absolute; top: 1.4rem; right: 1.5rem;
+  background: none; border: 1px solid var(--line);
+  color: var(--ink); font-family: var(--mono); font-size: 0.9rem;
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+.resume-drawer-close:hover {
+  background: var(--ink); color: var(--cream);
+  transform: rotate(90deg);
+}
+
+.resume-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.4rem;
+  margin-bottom: 2rem;
+}
+.resume-eyebrow {
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+.resume-name {
+  font-family: var(--disp);
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  line-height: 0.95;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.resume-role {
+  font-family: var(--narr);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin: 0.45rem 0 0.8rem;
+}
+.resume-meta-row {
+  display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem;
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+.resume-meta-row a { border-bottom: 1px solid var(--line); }
+.resume-meta-row a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.resume-section {
+  margin-bottom: 2.1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition-delay: var(--rd, 0s);
+}
+.resume-drawer.open .resume-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+.resume-sec-head {
+  display: flex; align-items: baseline; gap: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+}
+.resume-sec-num {
+  font-family: var(--mono); font-size: 0.66rem; color: var(--cherry-warm); font-weight: 500;
+}
+.resume-sec-title {
+  font-family: var(--disp); font-size: 1.4rem; letter-spacing: 0.03em; color: var(--ink); margin: 0;
+}
+
+.resume-item {
+  margin-bottom: 1.15rem;
+}
+.resume-item:last-child { margin-bottom: 0; }
+.resume-item-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap;
+}
+.resume-item-title {
+  font-family: var(--narr); font-size: 1.12rem; font-weight: 600; color: var(--ink); margin: 0;
+}
+.resume-item-date {
+  font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.05em; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.resume-item-sub {
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.04em; color: var(--cherry-warm);
+  margin: 0.18rem 0 0.35rem;
+}
+.resume-item-desc {
+  font-family: var(--narr); font-size: 0.98rem; line-height: 1.5; color: rgba(46,14,19,0.82); margin: 0;
+}
+
+.resume-skills-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.resume-skill-group h4 {
+  font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--cherry-warm); margin: 0 0 0.35rem;
+}
+.resume-skill-group p {
+  font-family: var(--narr); font-size: 0.98rem; line-height: 1.5; color: rgba(46,14,19,0.85); margin: 0;
+}
+
+.resume-footer {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem;
+}
+.resume-print-btn {
+  background: var(--ink); color: var(--cream);
+  border: 1px solid var(--ink);
+  font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em;
+  padding: 0.6rem 1.1rem; cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.resume-print-btn:hover { background: transparent; color: var(--ink); }
+
+@media (max-width: 760px) {
+  .resume-drawer { padding: 3.8rem 1.4rem 2.6rem; }
+  .resume-skills-grid { grid-template-columns: 1fr; }
+}
+
   </style>
 </head>
 <body>
@@ -1649,6 +1801,7 @@ html, body {
       <a href="#work">work</a>
       <a href="#grade">grade</a>
       <a href="#tech">tech</a>
+      <a href="#resume" id="navResumeBtn">resume</a>
       <a href="#contact">contact</a>
       <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener" style="opacity:1; border-bottom:1px solid rgba(243,235,217,0.45);">@nishantpr.singh</a>
     </nav>
@@ -1680,6 +1833,9 @@ html, body {
           </button>
           <button class="reel-btn secondary" id="bookBtn" style="--d:.7s" aria-label="Book a shoot">
             <span>[ book a shoot ▸ ]</span>
+          </button>
+          <button class="reel-btn secondary" id="heroResumeBtn" style="--d:.8s" aria-label="Open Resume / Dossier">
+            <span>[ dossier / cv ▸ ]</span>
           </button>
         </div>
       </div>
@@ -2030,6 +2186,149 @@ html, body {
     <p class="poem-drawer-author">lines by Vinod Kumar Shukla</p>
   </aside>
 
+
+  <!-- ================= RIGHT-SIDE RESUME / DOSSIER DRAWER ================= -->
+  <div class="resume-backdrop" id="resumeBackdrop" aria-hidden="true"></div>
+  <aside class="resume-drawer" id="resumeDrawer" role="dialog" aria-modal="true" aria-label="Resume and Dossier — Nishant Pratap Singh" aria-hidden="true">
+    <button class="resume-drawer-close" id="resumeClose" aria-label="Close (Esc)">✕</button>
+
+    <div class="resume-header">
+      <p class="resume-eyebrow mono-cap">[ dossier · curriculum vitae ]</p>
+      <h3 class="resume-name">Nishant Pratap Singh</h3>
+      <p class="resume-role">Visual Storytelling · Cinematography · Computer &amp; Data Science</p>
+      <div class="resume-meta-row">
+        <span>Prayagraj, UP, India</span>
+        <span>·</span>
+        <a href="mailto:nishantpratap7080@gmail.com">nishantpratap7080@gmail.com</a>
+        <span>·</span>
+        <a href="https://www.instagram.com/nishantpr.singh?cnvx=aXN5bmptcDFkdHd1" target="_blank" rel="noopener">@nishantpr.singh</a>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.06s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">01</span>
+        <h4 class="resume-sec-title">Education</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">B.Tech, Computer Science &amp; Engineering</p>
+          <span class="resume-item-date">Expected 2029</span>
+        </div>
+        <p class="resume-item-sub">United College of Engineering &amp; Research (UCER), Prayagraj · AKTU</p>
+        <p class="resume-item-desc">Cumulative CGPA: 7.52 across first two semesters.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">BS, Data Science &amp; Applications (Online)</p>
+          <span class="resume-item-date">Jan 2026 – Present</span>
+        </div>
+        <p class="resume-item-sub">Indian Institute of Technology (IIT) Madras</p>
+        <p class="resume-item-desc">Qualified Foundation Level (Jan 2026 intake).</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Senior Secondary (Class XII) &amp; Secondary (Class X)</p>
+          <span class="resume-item-date">2022 – 2024</span>
+        </div>
+        <p class="resume-item-sub">St. Xavier's Sr. Sec. School, Kadipur, Sultanpur · CBSE</p>
+        <p class="resume-item-desc">Class XII: 82% (2024) · Class X: 96% (2022). Sports Captain &amp; House Captain for two consecutive years.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.12s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">02</span>
+        <h4 class="resume-sec-title">Visual Storytelling &amp; Leadership</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Independent Cinematographer &amp; Colorist</p>
+          <span class="resume-item-date">Ongoing</span>
+        </div>
+        <p class="resume-item-sub">Street · Documentary · Stage · Portrait · Astrophotography</p>
+        <p class="resume-item-desc">Directing short visual films, editorial portraits, album cover shoots, and S-Log3 color grading workflows in DaVinci Resolve &amp; Adobe Lightroom.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Founder &amp; Organizer — Abhivyakti Theatre Society</p>
+          <span class="resume-item-date">Nov 2026</span>
+        </div>
+        <p class="resume-item-sub">UCER Auditorium</p>
+        <p class="resume-item-desc">Launched the college theatre society and staged its inaugural bilingual showcase, <em>A Tale Told Twice</em>.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Founding Organizer &amp; Media Producer</p>
+          <span class="resume-item-date">2026</span>
+        </div>
+        <p class="resume-item-sub">UCER Communication Cell &amp; AWS Student Builder Group</p>
+        <p class="resume-item-desc">Produced documentary recaps, promotional media, and stage coverage for <em>The Employability Quotient</em>, <em>Aarambh 2026</em>, <em>The Art of Rhetoric 2.0</em>, and AWS virtual workshops. Core team Social Media Management coordinator.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Heritage &amp; Street Photowalks</p>
+          <span class="resume-item-date">Late 2026</span>
+        </div>
+        <p class="resume-item-sub">Lucknow &amp; Varanasi</p>
+        <p class="resume-item-desc">Curated visual series <em>शाम-ए-लखनऊ</em> with Perspective Lucknow and heritage studies across Sarnath, Varanasi.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.18s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">03</span>
+        <h4 class="resume-sec-title">Engineering &amp; Research</h4>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">Summer School Intern — Data Science &amp; AI</p>
+          <span class="resume-item-date">Jun – Jul 2026</span>
+        </div>
+        <p class="resume-item-sub">IIT Jammu · Techible · I3C</p>
+        <p class="resume-item-desc">Built the <em>Solar Flare Prediction &amp; Operational Risk Engine</em> (Random Forest, 1,066 UCI sunspot observations, 3-tier alert engine) and co-developed the <em>ML Algorithmic Trading Strategy &amp; Backtesting Framework</em> (57.14% precision, 23.66% cumulative return on 5 yrs AAPL data).</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">UPI-Sentinel (Smart India Hackathon Prototype)</p>
+          <span class="resume-item-date">Aug 2026</span>
+        </div>
+        <p class="resume-item-sub">Node.js · FastAPI · MongoDB · Scikit-Learn · Solidity</p>
+        <p class="resume-item-desc">Real-time ML fraud scoring paired with a Solidity smart contract for cross-bank threat sharing.</p>
+      </div>
+      <div class="resume-item">
+        <div class="resume-item-top">
+          <p class="resume-item-title">DuoStudy</p>
+          <span class="resume-item-date">Sep 2026</span>
+        </div>
+        <p class="resume-item-sub">HTML · CSS · JavaScript · Supabase · GitHub Pages</p>
+        <p class="resume-item-desc">Custom co-study accountability web app with synchronized timers, syllabus tracking, and shared calendars.</p>
+      </div>
+    </div>
+
+    <div class="resume-section" style="--rd:.24s">
+      <div class="resume-sec-head">
+        <span class="resume-sec-num">04</span>
+        <h4 class="resume-sec-title">Toolkit</h4>
+      </div>
+      <div class="resume-skills-grid">
+        <div class="resume-skill-group">
+          <h4>Cinema &amp; Visuals</h4>
+          <p>DaVinci Resolve, Adobe Lightroom, Canva, Sony ZV-E10 (S-Log3), Astrophotography</p>
+        </div>
+        <div class="resume-skill-group">
+          <h4>Code &amp; Data</h4>
+          <p>Python, C, HTML/CSS/JS, Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn, Git/GitHub, Linux</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-footer">
+      <span class="mono-cap" style="color:var(--ink-soft);">[ available for commissions &amp; collaborations ]</span>
+      <button class="resume-print-btn" id="resumePrintBtn" type="button">[ print / save pdf ]</button>
+    </div>
+  </aside>
+
   <script>
 /* ============================================================
    NISHANT PRATAP SINGH — Cinematographer & DoP
@@ -2301,19 +2600,18 @@ if (cursor && matchMedia("(pointer: fine)").matches && !reduced) {
   })();
 
   document.addEventListener("mouseover", e => {
-    const t = e.target.closest("a, button, .frm, .craft-card, .ba, .tech-build, .service-inquire, .shukla-btn");
+    const t = e.target.closest("a, button, .frm, .craft-card, .ba, .service-inquire, .shukla-btn");
     if (!t) return;
     cursor.classList.add("hovered");
     cursorLabel.textContent =
       t.classList.contains("frm") ? "[VIEW]" :
       t.classList.contains("craft-card") ? "[PREVIEW]" :
       t.classList.contains("ba") ? "[DRAG]" :
-      t.classList.contains("tech-build") ? "[CODE]" :
       t.classList.contains("service-inquire") ? "[INQUIRE]" :
       t.classList.contains("shukla-btn") ? "[PLAY]" : "[PLAY]";
   });
   document.addEventListener("mouseout", e => {
-    if (e.target.closest("a, button, .frm, .craft-card, .ba, .tech-build, .service-inquire, .shukla-btn")) {
+    if (e.target.closest("a, button, .frm, .craft-card, .ba, .service-inquire, .shukla-btn")) {
       cursor.classList.remove("hovered");
       cursorLabel.textContent = "";
     }
@@ -2354,11 +2652,11 @@ grid.innerHTML = PROJECTS.map(frmBoxHTML).join("");
 
 /* ---------- render: tech strip (clean typographic, no photo placeholders) ---------- */
 $("#techStrip").innerHTML = TECH.map(t => `
-  <a class="tech-build" href="${t.live}" target="_blank" rel="noopener" aria-label="View ${t.name}">
+  <div class="tech-build" role="article" aria-label="${t.name}">
     <span class="tech-num">${t.num}</span>
-    <span class="tech-name" style="display:block; margin-top:1.2rem; font-size:0.95rem;">${t.name} ↗</span>
+    <span class="tech-name" style="display:block; margin-top:1.2rem; font-size:0.95rem;">${t.name}</span>
     <span class="tech-tags" style="margin-top:0.5rem;">[${t.tags}]</span>
-  </a>`).join("");
+  </div>`).join("");
 
 
 /* ---------- category filter tabs above FRAMES ---------- */
@@ -2631,6 +2929,42 @@ const vidObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "100px 0px" });
 $$("video").forEach(v => vidObserver.observe(v));
+
+
+/* ---------- right-side resume / dossier drawer ---------- */
+const resumeDrawer = $("#resumeDrawer");
+const resumeBackdrop = $("#resumeBackdrop");
+const resumeClose = $("#resumeClose");
+const navResumeBtn = $("#navResumeBtn");
+const heroResumeBtn = $("#heroResumeBtn");
+const resumePrintBtn = $("#resumePrintBtn");
+
+function openResumeDrawer(e) {
+  if (e) e.preventDefault();
+  resumeDrawer.classList.add("open");
+  resumeBackdrop.classList.add("open");
+  resumeDrawer.setAttribute("aria-hidden", "false");
+  resumeBackdrop.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  resumeClose.focus();
+}
+function closeResumeDrawer() {
+  resumeDrawer.classList.remove("open");
+  resumeBackdrop.classList.remove("open");
+  resumeDrawer.setAttribute("aria-hidden", "true");
+  resumeBackdrop.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+if (navResumeBtn) navResumeBtn.addEventListener("click", openResumeDrawer);
+if (heroResumeBtn) heroResumeBtn.addEventListener("click", openResumeDrawer);
+if (resumeClose) resumeClose.addEventListener("click", closeResumeDrawer);
+if (resumeBackdrop) resumeBackdrop.addEventListener("click", closeResumeDrawer);
+if (resumePrintBtn) resumePrintBtn.addEventListener("click", () => window.print());
+addEventListener("keydown", e => {
+  if (resumeDrawer && resumeDrawer.classList.contains("open") && e.key === "Escape") {
+    closeResumeDrawer();
+  }
+});
 
 /* ---------- init ---------- */
 $("#year").textContent = new Date().getFullYear();
